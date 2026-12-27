@@ -377,11 +377,18 @@ impl Player {
                 .detach();
             }
             WebPlayerEvent::Ready(device) => {
+                log::info!("The Spotify player is ready");
                 self.own_device = Some(device);
                 cx.notify();
             }
-            WebPlayerEvent::NotReady => self.own_device = None,
+            WebPlayerEvent::NotReady => {
+                log::warn!("The Spotify player has lost its connection");
+                self.own_device = None;
+            }
             WebPlayerEvent::State(Some(track)) => {
+                if !self.plays_here {
+                    log::info!("The music plays in Kaido");
+                }
                 self.plays_here = true;
                 self.follows_app = false;
                 self.refresh_task = None;
@@ -443,6 +450,9 @@ impl Player {
                 played => return played,
             }
             let device = wait_for_own_device(&this, cx).await;
+            if device.is_none() {
+                log::warn!("The Spotify player did not get ready in time");
+            }
             cx.background_spawn(async move {
                 match device {
                     Some(device) => api.play_on(&play, Some(&device)).await,

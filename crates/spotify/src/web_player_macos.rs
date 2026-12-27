@@ -4,15 +4,16 @@ use block2::DynBlock;
 use futures::channel::mpsc::UnboundedSender;
 use objc2::{
     DefinedClass as _, MainThreadMarker, MainThreadOnly, define_class, msg_send, rc::Retained,
-    runtime::ProtocolObject,
+    runtime::ProtocolObject, sel,
 };
 use objc2_app_kit::{NSBackingStoreType, NSWindow, NSWindowStyleMask};
 use objc2_core_foundation::{CGPoint, CGRect, CGSize};
 use objc2_foundation::{NSObject, NSObjectProtocol, NSString, NSURL};
 use objc2_web_kit::{
-    WKAudiovisualMediaTypes, WKNavigationAction, WKNavigationActionPolicy, WKNavigationDelegate,
-    WKScriptMessage, WKScriptMessageHandler, WKUserContentController, WKUserScript,
-    WKUserScriptInjectionTime, WKWebView, WKWebViewConfiguration, WKWebsiteDataStore,
+    WKAudiovisualMediaTypes, WKInactiveSchedulingPolicy, WKNavigationAction,
+    WKNavigationActionPolicy, WKNavigationDelegate, WKScriptMessage, WKScriptMessageHandler,
+    WKUserContentController, WKUserScript, WKUserScriptInjectionTime, WKWebView,
+    WKWebViewConfiguration, WKWebsiteDataStore,
 };
 
 const PAGE: &str = include_str!("web_player.html");
@@ -109,6 +110,14 @@ impl Page {
                 .setWebsiteDataStore(&WKWebsiteDataStore::nonPersistentDataStore(main_thread));
             configuration
                 .setMediaTypesRequiringUserActionForPlayback(WKAudiovisualMediaTypes::None);
+            let preferences = configuration.preferences();
+            // Otherwise macOS puts the page to sleep after some seconds, because nobody sees it.
+            // Then it misses it when Spotify tells it to play. macOS 14 is the first to have this.
+            if preferences.respondsToSelector(sel!(setInactiveSchedulingPolicy:)) {
+                preferences.setInactiveSchedulingPolicy(WKInactiveSchedulingPolicy::None);
+            } else {
+                log::warn!("macOS can pause the Spotify player while it is idle");
+            }
             let controller = configuration.userContentController();
             controller.addScriptMessageHandler_name(
                 ProtocolObject::from_ref(&*listener),
