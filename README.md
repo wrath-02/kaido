@@ -6,7 +6,7 @@
 
 <p align="center">A fast, Claude-first code editor for macOS and Windows, built on <a href="https://github.com/zed-industries/zed">Zed</a>.</p>
 
-<p align="center"><a href="#download">Install</a> · <a href="#build-it">Build it</a> · <a href="./docs/kaido/shortcuts.md">Shortcuts</a></p>
+<p align="center"><a href="https://kaido-editor.vercel.app">Website</a> · <a href="#download">Install</a> · <a href="#build-it">Build it</a> · <a href="./docs/kaido/shortcuts.md">Shortcuts</a></p>
 
 ![Kaido with a file open next to a Claude chat](./docs/kaido/screenshot-chat.png)
 
@@ -76,7 +76,7 @@ Kaido can use VS Code's shortcuts, plus a few of its own for chats, projects and
 
 Kaido is free. It needs a Claude account, and a Mac with Apple Silicon or a PC with 64-bit Windows 10 or 11. Install [Claude Code](https://code.claude.com/docs) too, for completions and the usage display.
 
-Kaido has no release yet. Until the first one is out, [build it yourself](#build-it).
+Download it from [the website](https://kaido-editor.vercel.app) or the [latest release](https://github.com/wrath-02/kaido/releases/latest). The Windows installer is still being built and will be added to the same release.
 
 ### macOS
 
