@@ -421,10 +421,10 @@ Check:
 - **Spotify.** The app is still controlled as before, but `player.rs` changed around it. Switch
   devices five times in a row in the Devices tab: Kaido now tries again when Spotify answers with a
   server error.
-- **`gh` in a terminal: open.** Checked with zsh: a login shell reads the profile after Kaido sets the PATH,
-  so a profile that adds Homebrew or `~/.local/bin` in front hides Kaido's `gh`. Keep the wrapper
-  `~/.local/bin/gh` until this is fixed, because it does the same. Both together work. The PATH has to be set after the
-  profile, for example with a `ZDOTDIR` of Kaido's own. Claude's shell can have the same problem.
+- **`gh` in a terminal: fixed for zsh.** A login shell reads the profile after Kaido sets the PATH, so a
+  profile that adds Homebrew in front hid Kaido's `gh`. zsh now starts in a folder of Kaido's own
+  (`github_cli/src/zshenv.zsh`), which puts `gh` first again before the first prompt. Still open for other
+  shells, for tasks, and for Claude's shell.
 - **The DMG.** `script/bundle-mac` now also builds, signs and copies `kaido-gh`.
 - **Messages** that said Zed say Kaido.
 - **The `kaido` command.** "Install CLI" now creates `/usr/local/bin/kaido` instead of `zed`. An older `zed`
