@@ -2503,7 +2503,7 @@ Like `extend_list_on_newline`, this can be set per language under `languages`.
 - `active_language_button`: Whether to show the active language button (clicking it opens the language selector)
 - `cursor_position_button`: Whether to show the cursor position button (clicking it opens the go-to-line/column input)
 - `github_account_button`: Whether to show the GitHub account that the project pushes with (clicking it switches the account for the project)
-- `spotify_button`: Whether to show what Spotify is playing in the status bar, on macOS (hidden while Spotify is closed)
+- `spotify_button`: Whether to show the Spotify player in the status bar, on macOS and Windows
 - `spotify_controls`: Which buttons to show next to the song that Spotify is playing: `"play_pause"`, or `"all"` for the previous and next buttons too
 - `line_endings_button`: Whether to show the active line endings button (clicking it opens the line-ending selector)
 - `active_encoding_button`: When to show the active encoding button: `"enabled"`, `"disabled"`, or `"non_utf8"` (only for encodings other than UTF-8 without BOM)

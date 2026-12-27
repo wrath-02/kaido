@@ -582,7 +582,7 @@ pub struct StatusBarSettingsContent {
     ///
     /// Default: true
     pub github_account_button: Option<bool>,
-    /// Whether to show what Spotify is playing in the status bar, on macOS.
+    /// Whether to show the Spotify player in the status bar, on macOS and Windows.
     ///
     /// Default: true
     pub spotify_button: Option<bool>,

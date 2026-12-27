@@ -56,7 +56,7 @@ To write a new pull request or issue, Kaido opens the browser.
 ### Files and music
 
 - PDFs, videos, audio files and phone photos (HEIC and AVIF) open in a tab.
-- **Spotify in the status bar:** play, pause, skip and shuffle. After a login with Spotify Premium, also search, playlists, Liked Songs, what is up next and your devices. On Windows, Kaido can play the music without the Spotify app.
+- **Spotify in the status bar:** play, pause, skip and shuffle. After a login with Spotify Premium, also search, playlists, Liked Songs, what is up next and your devices. Kaido can then play the music without the Spotify app.
 
 ### Look
 

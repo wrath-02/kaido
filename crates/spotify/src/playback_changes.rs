@@ -1,13 +1,21 @@
 use crate::PlaybackChange;
 use anyhow::{Context as _, Result};
 use futures::channel::mpsc::{UnboundedReceiver, UnboundedSender, unbounded};
+use objc2_app_kit::NSWorkspace;
 use objc2_core_foundation::{
     CFDictionary, CFNotificationCenter, CFNotificationName, CFNotificationSuspensionBehavior,
     CFString,
 };
+use objc2_foundation::NSString;
 use std::ffi::c_void;
 
 const CHANGE_NOTIFICATION: &str = "com.spotify.client.PlaybackStateChanged";
+
+pub(crate) fn is_installed() -> bool {
+    NSWorkspace::sharedWorkspace()
+        .URLForApplicationWithBundleIdentifier(&NSString::from_str("com.spotify.client"))
+        .is_some()
+}
 
 /// Spotify tells every app when it plays something else, so there is no need to keep asking it.
 pub(crate) fn listen() -> Result<UnboundedReceiver<PlaybackChange>> {

@@ -1,7 +1,7 @@
 use crate::{
     PLAYS_WITHOUT_APP,
     account::{Account, Login},
-    web_api::{NoActiveDevice, Play, TooManyRequests, WebApi},
+    web_api::{LoginIsTooOld, NoActiveDevice, Play, TooManyRequests, WebApi},
     web_player::{WebPlayer, WebPlayerEvent},
 };
 #[cfg(not(target_os = "windows"))]
@@ -24,6 +24,8 @@ const PLAYER_SCRIPT: &str = include_str!("player_script.js");
 /// Spotify reports a change before it has finished it. Asking a Spotify that is about to quit
 /// would also start it again.
 const SETTLE_TIME: Duration = Duration::from_millis(400);
+/// How long Spotify can take to quit after it said that it stopped.
+const QUIT_TIME: Duration = Duration::from_secs(5);
 /// How long Spotify needs until it reports a change that it was asked for.
 const CHANGE_DELAY: Duration = Duration::from_millis(700);
 /// How often to ask what other devices play. Spotify only allows a number of requests that it
@@ -130,6 +132,9 @@ pub(crate) struct Player {
     own_device: Option<SharedString>,
     /// Then the own player reports every change.
     plays_here: bool,
+    /// Whether the song is from the Spotify app on this Mac, which is then controlled directly,
+    /// even with a login.
+    follows_app: bool,
     error: Option<SharedString>,
     /// What the user chose, and when. Shown until Spotify reports the same.
     chosen_shuffle: Option<(bool, Instant)>,
@@ -156,7 +161,9 @@ impl Player {
         cx: &mut App,
     ) {
         let account = Account::global(cx);
-        if PLAYS_WITHOUT_APP {
+        // The Mac can ask for permission to read the keychain, so it waits until the player is
+        // opened.
+        if cfg!(target_os = "windows") {
             account.update(cx, |account, cx| account.read_saved_login(cx));
         }
         let player = cx.new(|cx: &mut Context<Self>| {
@@ -170,6 +177,7 @@ impl Player {
                 web_player_task: None,
                 own_device: None,
                 plays_here: false,
+                follows_app: false,
                 error: None,
                 chosen_shuffle: None,
                 quiet_until: None,
@@ -179,9 +187,15 @@ impl Player {
                 _change_task: cx.spawn(async move |this, cx| {
                     while let Some(change) = changes.next().await {
                         let is_alive = this.update(cx, |this, cx| match change {
+                            // The app can also quit while the music plays in Kaido.
+                            crate::PlaybackChange::Stopped if this.plays_here => {}
                             crate::PlaybackChange::Stopped => {
                                 this.refresh_task = None;
+                                this.follows_app = false;
                                 this.set_state(PlayerState::Hidden, cx);
+                                if this.api(cx).is_some() {
+                                    this.refresh(QUIT_TIME, cx);
+                                }
                             }
                             crate::PlaybackChange::Changed => this.refresh(SETTLE_TIME, cx),
                         });
@@ -229,7 +243,15 @@ impl Player {
         self.error.as_ref()
     }
 
-    /// With this, everything goes through the login, and the Spotify app isn't needed.
+    /// The login, unless the song is from the app on this Mac.
+    fn api_for_song(&self, cx: &App) -> Option<WebApi> {
+        if self.follows_app {
+            return None;
+        }
+        self.api(cx)
+    }
+
+    /// With this, the Spotify app isn't needed.
     fn api(&self, cx: &App) -> Option<WebApi> {
         if !PLAYS_WITHOUT_APP {
             return None;
@@ -247,6 +269,7 @@ impl Player {
             return;
         }
         self.had_api = has_api;
+        self.follows_app = false;
         self.error = None;
         self.quiet_until = None;
         if !has_api {
@@ -265,11 +288,14 @@ impl Player {
         }
         self.error = None;
         self.start_web_player(cx);
-        #[cfg(target_os = "windows")]
+        #[cfg(any(target_os = "macos", target_os = "windows"))]
         cx.spawn(async move |this, cx| {
-            let is_installed = cx
-                .background_spawn(async { crate::app_windows::is_installed() })
-                .await;
+            #[cfg(target_os = "windows")]
+            use crate::app_windows::is_installed;
+            #[cfg(target_os = "macos")]
+            use crate::playback_changes::is_installed;
+
+            let is_installed = cx.background_spawn(async { is_installed() }).await;
             this.update(cx, |this, cx| {
                 this.is_app_installed = is_installed;
                 cx.notify();
@@ -329,7 +355,7 @@ impl Player {
                 };
                 cx.spawn(async move |this, cx| {
                     let token = cx
-                        .background_spawn(async move { api.access_token(None).await })
+                        .background_spawn(async move { api.player_token().await })
                         .await;
                     this.update(cx, |this, cx| match token {
                         Ok(token) => {
@@ -341,6 +367,9 @@ impl Player {
                             this.account
                                 .update(cx, |account, cx| account.handle_error(&error, cx));
                             this.web_player_failed(&format!("{error:#}"), cx);
+                            if error.is::<LoginIsTooOld>() {
+                                this.error = Some(error.to_string().into());
+                            }
                         }
                     })
                     .ok();
@@ -354,6 +383,7 @@ impl Player {
             WebPlayerEvent::NotReady => self.own_device = None,
             WebPlayerEvent::State(Some(track)) => {
                 self.plays_here = true;
+                self.follows_app = false;
                 self.refresh_task = None;
                 self.set_state(
                     PlayerState::Active {
@@ -428,7 +458,7 @@ impl Player {
             self.chosen_shuffle = Some((is_shuffling, Instant::now()));
             self.set_state(self.state.clone(), cx);
         }
-        if let Some(api) = self.api(cx) {
+        if let Some(api) = self.api_for_song(cx) {
             self.run_with_api(command, api, cx);
             return;
         }
@@ -506,7 +536,7 @@ impl Player {
         track.position_seconds = position.min(track.duration()).as_secs_f64();
         *measured_at = Instant::now();
         cx.notify();
-        if let Some(api) = self.api(cx) {
+        if let Some(api) = self.api_for_song(cx) {
             self.run_with_api(Command::Seek(position), api, cx);
             return;
         }
@@ -545,20 +575,50 @@ impl Player {
             .map(|until| until.saturating_duration_since(Instant::now()))
             .unwrap_or_default();
         self.refresh_task = Some(cx.spawn(async move |this, cx| {
-            cx.background_executor().timer(delay.max(quiet)).await;
+            cx.background_executor().timer(delay).await;
+            let app_state = ask_app_with_login(cx).await;
+            if is_playing(&app_state) {
+                this.update(cx, |this, cx| this.follow_app(app_state, cx))
+                    .ok();
+                return;
+            }
+            // The app answers at once, only the requests have to wait.
+            cx.background_executor()
+                .timer(quiet.saturating_sub(delay))
+                .await;
             let playback = cx
                 .background_spawn(async move { api.playback().await })
                 .await;
-            this.update(cx, |this, cx| this.apply_playback(playback, cx))
+            this.update(cx, |this, cx| this.apply_playback(playback, app_state, cx))
                 .ok();
         }));
     }
 
-    fn apply_playback(&mut self, playback: Result<Option<Track>>, cx: &mut Context<Self>) {
+    /// The app reports its changes, so there is no need to ask again.
+    fn follow_app(&mut self, app_state: PlayerState, cx: &mut Context<Self>) {
         if self.plays_here {
             return;
         }
+        self.follows_app = true;
+        self.set_state(app_state, cx);
+    }
+
+    fn apply_playback(
+        &mut self,
+        playback: Result<Option<Track>>,
+        app_state: PlayerState,
+        cx: &mut Context<Self>,
+    ) {
+        if self.plays_here {
+            return;
+        }
+        let has_app_song = matches!(app_state, PlayerState::Active { .. });
+        self.follows_app = has_app_song && !matches!(playback, Ok(Some(_)));
+        if self.follows_app {
+            self.set_state(app_state, cx);
+        }
         match playback {
+            Ok(None) if has_app_song => {}
             Ok(track) => {
                 let state = track.map_or(PlayerState::Hidden, |track| PlayerState::Active {
                     track,
@@ -594,8 +654,12 @@ impl Player {
 
     fn apply(&mut self, result: Result<PlayerState>, cx: &mut Context<Self>) {
         // The login can have ended the need for the app while it was asked.
-        if self.api(cx).is_some() {
+        if self.api_for_song(cx).is_some() || self.plays_here {
             return;
+        }
+        if self.follows_app && !matches!(result, Ok(PlayerState::Active { .. })) {
+            self.follows_app = false;
+            self.refresh(CHANGE_DELAY, cx);
         }
         match result {
             Ok(state) => self.set_state(state, cx),
@@ -612,6 +676,26 @@ impl Player {
         }
         self.state = state;
         cx.notify();
+    }
+}
+
+fn is_playing(state: &PlayerState) -> bool {
+    matches!(state, PlayerState::Active { track, .. } if track.is_playing)
+}
+
+/// What the app on this Mac plays. On Windows, the login already tells everything.
+async fn ask_app_with_login(cx: &AsyncApp) -> PlayerState {
+    if !cfg!(target_os = "macos") {
+        return PlayerState::Hidden;
+    }
+    match ask_app(None, cx).await {
+        Ok(state @ PlayerState::Active { .. }) => state,
+        // Without permission to control the app, the login still works.
+        Ok(PlayerState::Hidden | PlayerState::NotAllowed) => PlayerState::Hidden,
+        Err(error) => {
+            log::error!("Spotify did not answer: {error:#}");
+            PlayerState::Hidden
+        }
     }
 }
 

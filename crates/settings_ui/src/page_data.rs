@@ -3903,7 +3903,7 @@ fn window_and_layout_page() -> SettingsPage {
             }),
             SettingsPageItem::SettingItem(SettingItem {
                 title: "Spotify Button",
-                description: "Show what Spotify is playing in the status bar, on macOS.",
+                description: "Show the Spotify player in the status bar, on macOS and Windows.",
                 field: Box::new(SettingField {
                     organization_override: None,
                     json_path: Some("status_bar.spotify_button"),
