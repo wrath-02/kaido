@@ -15,6 +15,10 @@ export const faq = [
     answer: `Yes. Kaido has its own settings. On a Mac, the two share their extensions and language tools.`,
   },
   {
+    question: "Can I use my VS Code extensions?",
+    answer: `Color themes, yes: Kaido finds and installs them from Open VSX. Other VS Code extensions don’t run in Kaido. It uses the extensions made for Zed.`,
+  },
+  {
     question: "Does Kaido track me?",
     answer: `No. Kaido sends no usage data and no crash reports. What you send to Claude goes to Anthropic, as it does in Claude Code.`,
   },

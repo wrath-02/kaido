@@ -8,7 +8,7 @@ import { software, website, faqPage } from "../lib/structured";
 const questions = faqPage(faq);
 ---
 <Base home title="Kaido: a code editor for Claude Code on Mac and Windows"
-  description="Kaido is a free, open source code editor built around Claude Code, with side chats, a VS Code style Git panel, pull requests and Jira. A fork of Zed."
+  description="Kaido is a free, open source code editor built around Claude Code, with side chats, a VS Code style Git panel, pull requests, Jira and VS Code themes. A fork of Zed."
   data={[software, website, questions]}>
   <div class="hero red">
     <Dragon />
@@ -92,14 +92,31 @@ const questions = faqPage(faq);
       </div>
       <dl class="grid four after" id="spotify">
         <div><dt>VS Code shortcuts</dt><dd>Keep the ones you know. Kaido adds a few for chats, projects and Git. <a href="/shortcuts">See them all</a></dd></div>
-        <div><dt>Spotify</dt><dd>Play, pause and skip from the status bar. With Premium, also search, playlists, Liked Songs and devices.</dd></div>
+        <div><dt>Spotify</dt><dd>Play, pause and skip from the status bar. With Premium, the music plays in Kaido itself, so the Spotify app can stay closed.</dd></div>
         <div><dt>PDFs and video</dt><dd>They open in a tab, like any other file. So do audio files.</dd></div>
         <div><dt>Phone photos</dt><dd>HEIC and AVIF open too. Windows may need an extension from the Microsoft Store for them.</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="w"><p class="out">Kaido leaves out Zed’s telemetry, collaboration, remote projects, Vim mode, debugger and notebooks. If you need those, Zed is the better choice.</p><p class="more"><a href="/kaido-vs-zed">Kaido and Zed compared</a></p></section>
+  <section class="w" id="themes">
+    <div class="head"><h2>Bring your VS&nbsp;Code theme along</h2><p class="lead">Search the color themes on <a href="https://open-vsx.org">Open VSX</a> without leaving Kaido. Press Enter on one, and it’s installed.</p></div>
+    <Shot name="themes" phone alt="A search for the word night among VS Code themes, with Tokyo Night at the top" />
+    <div class="split even after">
+      <div>
+        <Shot name="tokyo" phone alt="Code in the Tokyo Night colors, with a list to choose between its three versions" />
+        <h3 class="big">See it before you keep it</h3>
+        <p>Move through the versions of a theme and your code changes with them. Press Escape to go back to the old one.</p>
+      </div>
+      <div>
+        <Shot name="extension" phone alt="The page of the Catppuccin extension, with its downloads, last update and README" />
+        <h3 class="big">Know what you install</h3>
+        <p>Click an extension to read its README and changelog, and to see its downloads and last update.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="w flush"><p class="out">Kaido leaves out Zed’s telemetry, collaboration, remote projects, Vim mode, debugger and notebooks. If you need those, Zed is the better choice.</p><p class="more"><a href="/kaido-vs-zed">Kaido and Zed compared</a></p></section>
 
   <section class="w faq">
     <h2>Questions</h2>
