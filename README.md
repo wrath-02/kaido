@@ -76,7 +76,7 @@ Kaido can use VS Code's shortcuts, plus a few of its own for chats, projects and
 
 Kaido is free. It needs a Claude account, and a Mac with Apple Silicon or a PC with 64-bit Windows 10 or 11. Install [Claude Code](https://code.claude.com/docs) too, for completions and the usage display.
 
-Download it from [the website](https://kaido-editor.vercel.app) or the [latest release](https://github.com/wrath-02/kaido/releases/latest). The Windows installer is still being built and will be added to the same release.
+Download it from [the website](https://kaido-editor.vercel.app) or the [latest release](https://github.com/wrath-02/kaido/releases/latest).
 
 ### macOS
 
