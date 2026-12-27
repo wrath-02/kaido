@@ -721,7 +721,7 @@ fn show_software_emulation_warning_if_needed(
         };
         let message = format!(
             db::indoc! {r#"
-            Kade uses {} for rendering and requires a compatible GPU.
+            Kaido uses {} for rendering and requires a compatible GPU.
 
             Currently you are using a software emulated GPU ({}) which
             will result in awful performance.
@@ -1644,7 +1644,7 @@ fn open_about_window(cx: &mut App) {
     let open_window = cx.open_window(
         WindowOptions {
             titlebar: Some(TitlebarOptions {
-                title: Some("About Kade".into()),
+                title: Some("About Kaido".into()),
                 appears_transparent: true,
                 traffic_light_position: Some(point(px(12.), px(12.))),
             }),

@@ -6,23 +6,22 @@ import Labels from "../components/Labels.astro";
 import { mac, windows, version, REPOSITORY } from "../lib/releases";
 import { faq } from "../data/faq";
 import { software, website, faqPage } from "../lib/structured";
-const latest = `${REPOSITORY}/releases/latest`;
 const questions = faqPage(faq);
 ---
-<Base home title="Kade: a code editor for Claude Code on Mac and Windows"
-  description="Kade is a free, open source code editor built around Claude Code, with side chats, a VS Code style Git panel, pull requests and Jira. A fork of Zed."
+<Base home title="Kaido: a code editor for Claude Code on Mac and Windows"
+  description="Kaido is a free, open source code editor built around Claude Code, with side chats, a VS Code style Git panel, pull requests and Jira. A fork of Zed."
   data={[software, website, questions]}>
   <div class="w">
     <h1>A fast code editor built around Claude Code and&nbsp;Git</h1>
     <div class="row">
-      <p>Kade is a free, open source fork of Zed. It uses the Claude login you already have, so there is no API key and no Zed account.</p>
+      <p>Kaido is a free, open source fork of Zed. It uses the Claude login you already have, so there is no API key and no Zed account.</p>
       <div class="buttons">
         <a class="alt" href="#windows">{windows ? "Get it for Windows" : "Windows: coming soon"}</a>
-        <a class="b" href="#get">Download for Mac</a>
+        <a class="b" href="#get">{mac ? "Download for Mac" : "Get Kaido"}</a>
       </div>
     </div>
     <Features />
-    <figure><Shot name="hero" phone alt="Kade with a file open on the left, a Claude chat with its edits in the middle and the chat list on the right" eager /><Labels /></figure>
+    <figure><Shot name="hero" phone alt="Kaido with a file open on the left, a Claude chat with its edits in the middle and the chat list on the right" eager /><Labels /></figure>
     <ol class="key" id="clean">
       <li><b>Folded work</b>What Claude finished takes one line.</li>
       <li><b>Edits as cards</b>See the change, then open the file.</li>
@@ -79,7 +78,7 @@ const questions = faqPage(faq);
       <p class="lead below-small">“Work on This with Claude” opens a chat that already knows the issue.</p>
       <p class="soft">Search and filter issues, edit their fields, change the status and comment. Photos, videos and audio play inside the issue, and Jira keys in commit messages open it.</p>
     </div>
-    <Shot name="jira" phone alt="A Jira issue open in Kade, with its description, subtasks and attachments" />
+    <Shot name="jira" phone alt="A Jira issue open in Kaido, with its description, subtasks and attachments" />
   </section>
 
   <section class="w search" id="search">
@@ -100,12 +99,12 @@ const questions = faqPage(faq);
         <div><dt>Spotify</dt><dd>Play, pause and skip from the status bar. With Premium, also search, playlists, Liked Songs and devices.</dd></div>
         <div><dt>PDFs and video</dt><dd>They open in a tab, like any other file. So do audio files.</dd></div>
         <div><dt>Phone photos</dt><dd>HEIC and AVIF open too. Windows may need an extension from the Microsoft Store for them.</dd></div>
-        <div><dt>VS Code shortcuts</dt><dd>Keep the ones you know. Kade adds a few for chats, projects and Git. <a href="/shortcuts">See them all</a></dd></div>
+        <div><dt>VS Code shortcuts</dt><dd>Keep the ones you know. Kaido adds a few for chats, projects and Git. <a href="/shortcuts">See them all</a></dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="w"><p class="out"><b>What Kade leaves out of Zed:</b> telemetry, collaboration, remote projects, Vim mode, the debugger and notebooks. If you need those, <b>Zed is the better choice.</b></p><p class="more"><a href="/kade-vs-zed">Kade and Zed compared</a></p></section>
+  <section class="w"><p class="out"><b>What Kaido leaves out of Zed:</b> telemetry, collaboration, remote projects, Vim mode, the debugger and notebooks. If you need those, <b>Zed is the better choice.</b></p><p class="more"><a href="/kaido-vs-zed">Kaido and Zed compared</a></p></section>
 
   <section class="w faq">
     <h2>Questions</h2>
@@ -115,19 +114,24 @@ const questions = faqPage(faq);
   </section>
 
   <section class="w" id="get">
-    <h2>Get Kade</h2>
+    <h2>Get Kaido</h2>
     <div class="get">
       <div id="mac">
         <h3>macOS</h3>
         <p>For Macs with Apple Silicon and macOS 12 or later</p>
-        <a class="b" href={mac?.url ?? latest}>Download for Mac</a>
-        <p class="note">Version {version}{mac && `, ${mac.size}`}</p>
-        <ol>
-          <li>Open the file and drag Kade to Applications.</li>
-          <li>Open Kade. macOS blocks it, because it isn’t signed with a paid Apple developer account.</li>
-          <li>Go to System Settings, then Privacy &amp; Security, and click Open Anyway.</li>
-        </ol>
-        <p class="note">If macOS says that Kade is damaged, run this in Terminal and open it again: <code>xattr -dr com.apple.quarantine /Applications/Kade.app</code></p>
+        {mac ? (
+          <a class="b" href={mac.url}>Download for Mac</a>
+          <p class="note">Version {version}, {mac.size}</p>
+          <ol>
+            <li>Open the file and drag Kaido to Applications.</li>
+            <li>Open Kaido. macOS blocks it, because it isn’t signed with a paid Apple developer account.</li>
+            <li>Go to System Settings, then Privacy &amp; Security, and click Open Anyway.</li>
+          </ol>
+          <p class="note">If macOS says that Kaido is damaged, run this in Terminal and open it again: <code>xattr -dr com.apple.quarantine /Applications/Kaido.app</code></p>
+        ) : (
+          <span class="b off">Coming soon</span>
+          <p class="note">Kaido has no release yet. Until then, you can <a href={`${REPOSITORY}#build-it`}>build it yourself</a>.</p>
+        )}
         <p class="note"><a href="/install">All install steps</a></p>
       </div>
       <div id="windows">

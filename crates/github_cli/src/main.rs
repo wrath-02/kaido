@@ -1,4 +1,4 @@
-//! The `gh` of Kade's terminals and chats. It runs the real `gh` as the account that is chosen for
+//! The `gh` of Kaido's terminals and chats. It runs the real `gh` as the account that is chosen for
 //! the current repository, instead of one account for the whole computer.
 
 #![allow(
@@ -38,8 +38,8 @@ fn main() -> ExitCode {
         let Some(token) = token_of(&program, &path, &login) else {
             // Going on would act as somebody else.
             eprintln!(
-                "gh is not signed in as {login}, the account of this project in Kade. \
-                 Run `gh auth login`, or choose another account in Kade's status bar."
+                "gh is not signed in as {login}, the account of this project in Kaido. \
+                 Run `gh auth login`, or choose another account in Kaido's status bar."
             );
             return ExitCode::from(4);
         };
@@ -73,7 +73,7 @@ fn needs_account(arguments: &[OsString]) -> bool {
     !is_local && !is_decided && !is_other_host
 }
 
-/// The same account as Kade's status bar shows, or `None` if none is chosen.
+/// The same account as Kaido's status bar shows, or `None` if none is chosen.
 fn repository_login() -> Option<String> {
     let url = git(&["config", "--get", "remote.origin.url"])
         .or_else(|| git(&["config", "--get", "remote.upstream.url"]))?;

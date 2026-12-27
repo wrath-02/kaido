@@ -21,7 +21,7 @@ use url::form_urlencoded;
 const AUTHORIZE_URL: &str = "https://accounts.spotify.com/authorize";
 const TOKEN_URL: &str = "https://accounts.spotify.com/api/token";
 const API_URL: &str = "https://api.spotify.com/v1";
-/// Lets Kade play the music itself.
+/// Lets Kaido play the music itself.
 const PLAYING_SCOPES: &str = "streaming user-read-email user-read-private";
 const SCOPES: &str = "user-read-playback-state user-modify-playback-state \
     playlist-read-private playlist-read-collaborative user-library-read user-library-modify";
@@ -519,7 +519,7 @@ async fn send(
     let mut request = Request::builder()
         .method(method)
         .uri(url)
-        .header("User-Agent", "Kade")
+        .header("User-Agent", "Kaido")
         .follow_redirects(RedirectPolicy::NoFollow)
         .timeout(TIMEOUT);
     if let Some(authorization) = authorization {
@@ -1032,7 +1032,7 @@ mod tests {
         r#"{"devices":[{"id":"phone","name":"Phone","type":"Smartphone","is_active":true,"is_restricted":false}]}"#,
     );
 
-    /// Returns how often Kade asked Spotify to move the music too.
+    /// Returns how often Kaido asked Spotify to move the music too.
     fn move_to_phone(
         answers: Vec<(u16, &'static str)>,
         cx: &mut gpui::TestAppContext,

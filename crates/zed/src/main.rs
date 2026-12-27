@@ -98,7 +98,7 @@ fn build_application() -> Application {
 }
 
 fn files_not_created_on_launch(errors: HashMap<io::ErrorKind, Vec<&Path>>) {
-    let message = "Kade failed to launch";
+    let message = "Kaido failed to launch";
     let error_details = errors
         .into_iter()
         .flat_map(|(kind, paths)| {
@@ -164,7 +164,7 @@ fn fail_to_open_window_async(e: anyhow::Error, cx: &mut AsyncApp) {
 
 fn fail_to_open_window(e: anyhow::Error, _cx: &mut App) {
     eprintln!(
-        "Kade failed to open a window: {e:?}. See https://zed.dev/docs/linux for troubleshooting steps."
+        "Kaido failed to open a window: {e:?}. See https://zed.dev/docs/linux for troubleshooting steps."
     );
     #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
     {
@@ -184,7 +184,7 @@ fn fail_to_open_window(e: anyhow::Error, _cx: &mut App) {
             proxy
                 .add_notification(
                     notification_id,
-                    Notification::new("Kade failed to launch")
+                    Notification::new("Kaido failed to launch")
                         .body(Some(
                             format!(
                                 "{e:?}. See https://zed.dev/docs/linux for troubleshooting steps."
@@ -325,7 +325,7 @@ fn main() {
             client::telemetry::guessed_os_name(),
             client::telemetry::os_version(),
         );
-        println!("Kade System Specs (from CLI):\n{}", system_specs);
+        println!("Kaido System Specs (from CLI):\n{}", system_specs);
         return;
     }
 
@@ -362,7 +362,7 @@ fn main() {
 
     let (open_listener, mut open_rx) = OpenListener::new();
 
-    // Kade is released on the Dev channel, so on Windows only debug builds are for development.
+    // Kaido is released on the Dev channel, so on Windows only debug builds are for development.
     let is_development_build = *release_channel::RELEASE_CHANNEL == ReleaseChannel::Dev
         && (cfg!(debug_assertions) || !cfg!(target_os = "windows"));
     let failed_single_instance_check = if *zed_env_vars::ZED_STATELESS || is_development_build {
@@ -385,7 +385,7 @@ fn main() {
         }
     };
     if failed_single_instance_check {
-        println!("Kade is already running");
+        println!("Kaido is already running");
         return;
     }
 
@@ -2053,7 +2053,7 @@ struct Args {
     /// This overrides the default platform-specific data directory location.
     /// On macOS, the default is `~/Library/Application Support/Zed`.
     /// On Linux/FreeBSD, the default is `$XDG_DATA_HOME/zed`.
-    /// On Windows, the default is `%LOCALAPPDATA%\Kade`.
+    /// On Windows, the default is `%LOCALAPPDATA%\Kaido`.
     #[arg(long, value_name = "DIR", verbatim_doc_comment)]
     user_data_dir: Option<String>,
 

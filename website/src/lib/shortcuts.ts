@@ -1,4 +1,4 @@
-import source from "../../../docs/kade/shortcuts.md?raw";
+import source from "../../../docs/kaido/shortcuts.md?raw";
 
 export interface Shortcut { action: string; own: boolean; keys: string }
 export interface Group { title: string; shortcuts: Shortcut[] }

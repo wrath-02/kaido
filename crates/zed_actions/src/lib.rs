@@ -63,7 +63,7 @@ actions!(
         OpenServerSettings,
         /// Quits the application.
         Quit,
-        /// Shows information about Kade.
+        /// Shows information about Kaido.
         About,
         /// Opens the documentation website.
         OpenDocs,

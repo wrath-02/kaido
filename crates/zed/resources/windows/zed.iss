@@ -2,8 +2,8 @@
 AppId={#AppId}
 AppName={#AppName}
 AppVerName={#AppDisplayName}
-#if RegValueName == "Kade"
-AppPublisher=Kade
+#if RegValueName == "Kaido"
+AppPublisher=Kaido
 #else
 AppPublisher=Zed Industries
 AppPublisherURL=https://www.zed.dev/
@@ -47,8 +47,8 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 
 [Languages]
-#if RegValueName == "Kade"
-; Zed's terms of use don't apply to Kade, which is only covered by its source licences.
+#if RegValueName == "Kaido"
+; Zed's terms of use don't apply to Kaido, which is only covered by its source licences.
 Name: "english"; MessagesFile: "compiler:Default.isl,{#ResourcesDir}\messages\en.isl"
 Name: "simplifiedChinese"; MessagesFile: "{#ResourcesDir}\messages\Default.zh-cn.isl,{#ResourcesDir}\messages\zh-cn.isl"
 #else
@@ -298,8 +298,8 @@ Root: HKCU; Subkey: "Software\Classes\Drive\shell\{#RegValueName}\command"; Valu
 ; Environment
 Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; ValueData: "{code:AddToPath|{app}\bin}"; Tasks: addtopath; Check: NeedsAddToPath(ExpandConstant('{app}\bin'))
 
-; URI Scheme. Kade leaves zed:// links to Zed.
-#if RegValueName != "Kade"
+; URI Scheme. Kaido leaves zed:// links to Zed.
+#if RegValueName != "Kaido"
 Root: HKCU; Subkey: "Software\Classes\zed"; ValueType: "string"; ValueData: "URL:zed Protocol"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\zed"; ValueType: "string"; ValueName: "URL Protocol"; ValueData: ""
 Root: HKCU; Subkey: "Software\Classes\zed\DefaultIcon"; ValueType: "string"; ValueData: """{app}\{#AppExeName}.exe"",-1"

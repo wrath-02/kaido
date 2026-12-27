@@ -73,7 +73,7 @@ pub fn normalize_action_query(input: &str) -> String {
 
     // Zed's name for these commands is still what people know and find in its documentation.
     match result.strip_prefix("zed:") {
-        Some(command) => format!("kade:{command}"),
+        Some(command) => format!("kaido:{command}"),
         None => result,
     }
 }
@@ -868,7 +868,7 @@ impl PickerDelegate for CommandPaletteDelegate {
 pub fn humanize_action_name(name: &str) -> String {
     // Only the shown name changes, so that keymaps from Zed still work.
     if let Some(name) = name.strip_prefix("zed::") {
-        return humanize_action_name(&format!("kade::{name}"));
+        return humanize_action_name(&format!("kaido::{name}"));
     }
     let chars = name.chars().collect::<Vec<_>>();
     let capacity = name.len() + chars.iter().filter(|c| c.is_uppercase()).count();
@@ -981,7 +981,7 @@ mod tests {
         );
         assert_eq!(
             humanize_action_name("zed::OpenSettings"),
-            "kade: open settings"
+            "kaido: open settings"
         );
         assert_eq!(humanize_action_name("editor::OpenURL"), "editor: open URL");
         assert_eq!(
@@ -994,7 +994,7 @@ mod tests {
     fn test_normalize_query() {
         assert_eq!(
             normalize_action_query("zed::OpenSettings"),
-            "kade:OpenSettings"
+            "kaido:OpenSettings"
         );
         assert_eq!(
             normalize_action_query("zed: open settings"),

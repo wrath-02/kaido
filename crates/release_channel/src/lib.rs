@@ -44,9 +44,9 @@ pub static RELEASE_CHANNEL: LazyLock<ReleaseChannel> =
 #[cfg(target_os = "windows")]
 pub fn app_identifier() -> &'static str {
     match *RELEASE_CHANNEL {
-        // Otherwise the command of a debug build would open things in the installed Kade.
-        ReleaseChannel::Dev if cfg!(debug_assertions) => "Kade-Editor-Debug",
-        ReleaseChannel::Dev => "Kade-Editor-Dev",
+        // Otherwise the command of a debug build would open things in the installed Kaido.
+        ReleaseChannel::Dev if cfg!(debug_assertions) => "Kaido-Editor-Debug",
+        ReleaseChannel::Dev => "Kaido-Editor-Dev",
         ReleaseChannel::Nightly => "Zed-Editor-Nightly",
         ReleaseChannel::Preview => "Zed-Editor-Preview",
         ReleaseChannel::Stable => "Zed-Editor-Stable",
@@ -207,7 +207,7 @@ impl ReleaseChannel {
     /// Returns the display name for this [`ReleaseChannel`].
     pub fn display_name(&self) -> &'static str {
         match self {
-            ReleaseChannel::Dev => "Kade",
+            ReleaseChannel::Dev => "Kaido",
             ReleaseChannel::Nightly => "Zed Nightly",
             ReleaseChannel::Preview => "Zed Preview",
             ReleaseChannel::Stable => "Zed",
@@ -229,7 +229,7 @@ impl ReleaseChannel {
         if cfg!(target_os = "windows") {
             // Must match the AppUserModelID on the Windows installer's shortcuts.
             match self {
-                ReleaseChannel::Dev => "Kade.Kade",
+                ReleaseChannel::Dev => "Kaido.Kaido",
                 ReleaseChannel::Nightly => "ZedIndustries.Zed.Nightly",
                 ReleaseChannel::Preview => "ZedIndustries.Zed.Preview",
                 ReleaseChannel::Stable => "ZedIndustries.Zed",

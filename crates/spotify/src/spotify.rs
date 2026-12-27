@@ -28,7 +28,7 @@ actions!(
     ]
 );
 
-/// Whether Kade can play music itself after a login. Then the button is there without a song too.
+/// Whether Kaido can play music itself after a login. Then the button is there without a song too.
 /// The Mac still has to be tested, so it only controls the app.
 pub(crate) const PLAYS_WITHOUT_APP: bool = cfg!(target_os = "windows");
 

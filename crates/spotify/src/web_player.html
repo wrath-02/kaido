@@ -1,12 +1,12 @@
 <!doctype html>
 <meta charset="utf-8" />
-<title>Kade</title>
+<title>Kaido</title>
 <script>
     const report = (type, value) => window.ipc.postMessage(JSON.stringify({ type, value }));
     let player;
     let waitingForToken = [];
 
-    window.kade = {
+    window.kaido = {
         setToken(token) {
             for (const use of waitingForToken.splice(0)) use(token);
         },
@@ -33,7 +33,7 @@
 
     window.onSpotifyWebPlaybackSDKReady = () => {
         player = new Spotify.Player({
-            name: "Kade",
+            name: "Kaido",
             volume: 1,
             getOAuthToken: (use) => {
                 waitingForToken.push(use);

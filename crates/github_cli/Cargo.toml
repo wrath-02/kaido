@@ -13,7 +13,7 @@ path = "src/github_cli.rs"
 doctest = false
 
 [[bin]]
-name = "kade-gh"
+name = "kaido-gh"
 path = "src/main.rs"
 
 [dependencies]

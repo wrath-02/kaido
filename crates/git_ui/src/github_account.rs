@@ -505,7 +505,7 @@ fn load_cli_accounts() -> Result<CliAccounts> {
     }
 }
 
-/// Kade's own `gh` does, and so can a wrapper script, which is recognized by the setting it reads
+/// Kaido's own `gh` does, and so can a wrapper script, which is recognized by the setting it reads
 /// the account from.
 fn cli_follows_repository() -> bool {
     if github_cli::is_installed() {
@@ -555,7 +555,7 @@ fn parse_cli_accounts(contents: &str) -> Result<CliAccounts> {
 }
 
 pub fn gh_program() -> Result<PathBuf> {
-    // Not Kade's own one, which would end up in the settings of git.
+    // Not Kaido's own one, which would end up in the settings of git.
     github_cli::gh_program()
         .or_else(|| {
             // Apps that are not started from a terminal don't get its PATH.

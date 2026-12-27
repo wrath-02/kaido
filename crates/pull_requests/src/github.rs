@@ -1251,7 +1251,7 @@ impl GitHubClient {
             .header("Authorization", format!("Bearer {}", self.token))
             .header("Accept", "application/vnd.github+json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "Kade")
+            .header("User-Agent", "Kaido")
             .header("X-GitHub-Api-Version", "2022-11-28")
             .timeout(REQUEST_TIMEOUT)
             .body(match body {
@@ -1296,7 +1296,7 @@ impl GitHubClient {
             .await?
             .ensure_success()?;
         let response: GraphqlResponse = serde_json::from_slice(&response.body)
-            .context("GitHub sent an answer that Kade doesn't understand")?;
+            .context("GitHub sent an answer that Kaido doesn't understand")?;
         if !response.errors.is_empty() {
             let is_usable =
                 response.data.is_some() && response.errors.iter().all(GraphqlError::hides_a_detail);
@@ -1531,7 +1531,7 @@ impl GitHubClient {
                 .await?
                 .ensure_success()?;
             let files: Vec<RestFile> = serde_json::from_slice(&response.body)
-                .context("GitHub sent an answer that Kade doesn't understand")?;
+                .context("GitHub sent an answer that Kaido doesn't understand")?;
             let is_last = files.len() < PER_PAGE;
             previous_paths.extend(files.into_iter().filter_map(|file| {
                 Some((file.filename, SharedString::from(file.previous_filename?)))
@@ -1596,7 +1596,7 @@ impl GitHubClient {
             .await?
             .ensure_success()?;
         let comparison: Comparison = serde_json::from_slice(&response.body)
-            .context("GitHub sent an answer that Kade doesn't understand")?;
+            .context("GitHub sent an answer that Kaido doesn't understand")?;
         Ok(comparison.merge_base_commit.sha.into())
     }
 
@@ -2115,7 +2115,7 @@ impl GitHubClient {
 }
 
 fn parse<T: DeserializeOwned>(value: Value) -> Result<T> {
-    serde_json::from_value(value).context("GitHub sent an answer that Kade doesn't understand")
+    serde_json::from_value(value).context("GitHub sent an answer that Kaido doesn't understand")
 }
 
 /// Checks out the branch of a pull request, also from forks, with `gh`.

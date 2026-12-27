@@ -204,7 +204,7 @@ impl IssueView {
         cx: &mut Context<Workspace>,
     ) {
         let Some(client) = store.read(cx).client().cloned() else {
-            workspace.show_error("Kade is not connected to Jira", cx);
+            workspace.show_error("Kaido is not connected to Jira", cx);
             return;
         };
         Self::open_on_site(client, store, key, workspace, window, cx);

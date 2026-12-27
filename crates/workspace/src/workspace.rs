@@ -10442,7 +10442,7 @@ fn notify_if_database_failed(window: WindowHandle<MultiWorkspace>, cx: &mut Asyn
 impl WorkspaceError for db::FileDbFailure {
     fn primary_message(&self) -> SharedString {
         match self {
-            Self::NewerVersion => "A newer version of Kade changed the database.",
+            Self::NewerVersion => "A newer version of Kaido changed the database.",
             Self::Other => "Failed to load the database file.",
         }
         .into()
@@ -10451,7 +10451,7 @@ impl WorkspaceError for db::FileDbFailure {
     fn secondary_message(&self) -> Option<SharedString> {
         match self {
             Self::NewerVersion => {
-                Some("Update Kade to restore your workspace; until then, nothing is saved.".into())
+                Some("Update Kaido to restore your workspace; until then, nothing is saved.".into())
             }
             Self::Other => None,
         }
@@ -11476,9 +11476,9 @@ pub struct OpenChannelNotesById {
 actions!(
     zed,
     [
-        /// Opens the Kade log file.
+        /// Opens the Kaido log file.
         OpenLog,
-        /// Reveals the Kade log file in the system file manager.
+        /// Reveals the Kaido log file in the system file manager.
         RevealLogInFileManager
     ]
 );
@@ -11732,7 +11732,7 @@ pub fn join_channel(
                         let detail: SharedString = match err.error_code() {
                             ErrorCode::SignedOut => "Please sign in to continue.".into(),
                             ErrorCode::UpgradeRequired => concat!(
-                                "Your are running an unsupported version of Kade. ",
+                                "Your are running an unsupported version of Kaido. ",
                                 "Please update to continue."
                             )
                             .into(),

@@ -17,9 +17,9 @@ use wry::{
 };
 
 const PAGE: &str = include_str!("web_player.html");
-const SCHEME: &str = "kade-spotify";
+const SCHEME: &str = "kaido-spotify";
 /// Windows turns the scheme into this address, which counts as encrypted. Spotify needs that.
-const PAGE_ORIGIN: &str = "https://kade-spotify.localhost/";
+const PAGE_ORIGIN: &str = "https://kaido-spotify.localhost/";
 
 enum Message {
     Run(String),
@@ -33,7 +33,7 @@ pub(super) struct Page {
 impl Page {
     pub(super) fn open(events: UnboundedSender<WebPlayerEvent>) -> Result<Self> {
         let (sender, messages) = mpsc::channel();
-        // The page needs a thread that handles its window messages, and must not slow down Kade's.
+        // The page needs a thread that handles its window messages, and must not slow down Kaido's.
         std::thread::Builder::new()
             .name("spotify player".into())
             .spawn(move || {
@@ -79,7 +79,7 @@ fn send(events: &UnboundedSender<WebPlayerEvent>, event: WebPlayerEvent) {
 /// Returns when the page is dropped.
 fn run(event_loop: &mut EventLoop<Message>, events: UnboundedSender<WebPlayerEvent>) -> Result<()> {
     let window = WindowBuilder::new()
-        .with_title("Kade Spotify Player")
+        .with_title("Kaido Spotify Player")
         .with_visible(false)
         .with_skip_taskbar(true)
         .build(event_loop)?;

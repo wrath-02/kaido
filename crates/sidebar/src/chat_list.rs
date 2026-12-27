@@ -138,7 +138,7 @@ struct Listing {
     _task: Task<()>,
 }
 
-/// Sessions that Kade has a record of or has open, so they are not terminal chats.
+/// Sessions that Kaido has a record of or has open, so they are not terminal chats.
 #[derive(Default)]
 pub(crate) struct KnownSessions {
     /// Two accounts are two agents, so a stored session belongs to one agent only.

@@ -131,7 +131,7 @@ impl PullRequestView {
             (store.client().cloned(), store.repository().cloned())
         };
         let (Some(client), Some(repository)) = (client, repository) else {
-            workspace.show_error("Kade is not connected to GitHub for this project", cx);
+            workspace.show_error("Kaido is not connected to GitHub for this project", cx);
             return;
         };
 

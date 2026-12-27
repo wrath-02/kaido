@@ -27,7 +27,7 @@ pub fn is_claude_installed() -> bool {
     session::claude_program().is_ok()
 }
 
-/// Runs Claude Code's own login in a terminal, so that Kade never sees the credentials.
+/// Runs Claude Code's own login in a terminal, so that Kaido never sees the credentials.
 pub fn sign_in(
     account: ClaudeAccount,
     workspace: &mut Workspace,
@@ -271,7 +271,7 @@ impl Render for AddClaudeAccountModal {
             .child(Headline::new("Add a Claude Account").size(HeadlineSize::Small))
             .child(self.name.clone())
             .child(
-                Label::new("Claude opens its own sign-in page. Kade never sees your password.")
+                Label::new("Claude opens its own sign-in page. Kaido never sees your password.")
                     .size(LabelSize::Small)
                     .color(Color::Muted),
             )

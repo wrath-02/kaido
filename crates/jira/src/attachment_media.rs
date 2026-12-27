@@ -196,7 +196,7 @@ impl AttachmentVideo {
             client,
             attachment,
             issue_url,
-            state: VideoState::Failed("Kade can't play this video format".into()),
+            state: VideoState::Failed("Kaido can't play this video format".into()),
             playback: Playback {
                 is_playing: true,
                 ..Playback::default()
@@ -302,7 +302,7 @@ impl AttachmentVideo {
                     video.read_with(cx, |video, _| (video.playback(), video.was_ready()));
                 this.stream_failed(playback, was_ready, cx);
             }
-            VideoEvent::Failed => this.fail("Kade can't play this video", cx),
+            VideoEvent::Failed => this.fail("Kaido can't play this video", cx),
             VideoEvent::Stalled if is_streaming && !this.has_new_address => {
                 let playback = video.read_with(cx, |video, _| video.playback());
                 this.stream_failed(playback, true, cx);

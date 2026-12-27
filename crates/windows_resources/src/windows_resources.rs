@@ -57,7 +57,7 @@ pub fn compile(target: Target) -> Result<(), Box<dyn std::error::Error>> {
             "Zed Nightly",
             "Zed Industries, Inc.",
         ),
-        _ => ("app-icon-dev.ico", "Kade", "Kade"),
+        _ => ("app-icon-dev.ico", "Kaido", "Kaido"),
     };
     // Keep checkout paths out of the generated .rc and its preprocessed copy.
     // Both rc.exe and llvm-rc search the directory containing the resources.

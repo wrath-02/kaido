@@ -986,7 +986,7 @@ impl JiraPanel {
                     )
                     .child(Headline::new("Connect to Jira").size(HeadlineSize::Small))
                     .child(
-                        Label::new("See and update your issues without leaving Kade.")
+                        Label::new("See and update your issues without leaving Kaido.")
                             .size(LabelSize::Small)
                             .color(Color::Muted),
                     ),
@@ -1022,10 +1022,10 @@ impl JiraPanel {
             )
             .child(
                 Label::new(if cfg!(windows) {
-                    "The token is kept in Windows Credential Manager. Kade tells you when it \
+                    "The token is kept in Windows Credential Manager. Kaido tells you when it \
                      stops working, so you can paste a new one."
                 } else {
-                    "The token is kept in the macOS Keychain. Kade tells you when it stops \
+                    "The token is kept in the macOS Keychain. Kaido tells you when it stops \
                      working, so you can paste a new one."
                 })
                 .size(LabelSize::Small)

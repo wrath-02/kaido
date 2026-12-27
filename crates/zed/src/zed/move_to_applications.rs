@@ -73,9 +73,9 @@ impl MoveToApplicationsRequest {
         let response = cx
             .prompt(
                 PromptLevel::Info,
-                "Move Kade to Applications?",
+                "Move Kaido to Applications?",
                 Some(
-                    "Kade is running from a temporary location. Move it to Applications to finish installing it.",
+                    "Kaido is running from a temporary location. Move it to Applications to finish installing it.",
                 ),
                 &[
                     PromptButton::ok("Yes"),
@@ -103,7 +103,7 @@ impl MoveToApplicationsRequest {
                         .ok();
                     cx.prompt(
                         PromptLevel::Critical,
-                        "Failed to move Kade to Applications",
+                        "Failed to move Kaido to Applications",
                         Some(&error.to_string()),
                         &["OK"],
                     )
@@ -178,7 +178,7 @@ impl Render for InstallingZedModal {
                     .py_3()
                     .border_b_1()
                     .border_color(theme.colors().border_variant)
-                    .child(Label::new("Installing Kade…")),
+                    .child(Label::new("Installing Kaido…")),
             )
             .child(
                 h_flex()
@@ -196,9 +196,9 @@ impl Render for InstallingZedModal {
                     .child(
                         v_flex()
                             .gap_1()
-                            .child(Label::new("Moving Kade to Applications"))
+                            .child(Label::new("Moving Kaido to Applications"))
                             .child(
-                                Label::new("Kade will reopen when installation is complete.")
+                                Label::new("Kaido will reopen when installation is complete.")
                                     .size(LabelSize::Small)
                                     .color(Color::Muted),
                             ),

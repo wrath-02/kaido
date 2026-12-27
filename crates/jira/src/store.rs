@@ -99,7 +99,8 @@ impl SavedLogins {
     }
 }
 
-/// Not the address itself, so that no other login for the site is touched.
+/// Not the address itself, so that no other login for the site is touched. It has the name of Kade,
+/// which Kaido is based on, because another one would lose the logins that are already saved.
 fn credentials_url(site: &str) -> String {
     format!("kade-jira://{}", site.trim_start_matches("https://"))
 }

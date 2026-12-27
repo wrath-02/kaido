@@ -11,7 +11,7 @@ use workspace::{Toast, Workspace};
 actions!(
     cli,
     [
-        /// Installs the Kade CLI tool to the system PATH.
+        /// Installs the Kaido CLI tool to the system PATH.
         InstallCliBinary,
     ]
 );
@@ -22,7 +22,7 @@ actions!(
 /// commonly because the user is not an admin.
 async fn install_script(cx: &AsyncApp) -> Result<Option<PathBuf>> {
     let cli_path = cx.update(|cx| cx.path_for_auxiliary_executable("cli"))?;
-    let link_path = Path::new("/usr/local/bin/kade");
+    let link_path = Path::new("/usr/local/bin/kaido");
     let bin_dir_path = link_path.parent().unwrap();
 
     // Don't re-create symlink if it points to the same CLI binary.
@@ -95,7 +95,7 @@ pub fn install_cli_binary(window: &mut Window, cx: &mut Context<Workspace>) {
             // The user dismissed the administrator prompt; nothing to do.
             Ok(None) => return Ok(()),
             Err(error) => {
-                log::error!("failed to install the Kade CLI: {error:#}");
+                log::error!("failed to install the Kaido CLI: {error:#}");
                 workspace.update(cx, |workspace, cx| {
                     struct CliInstallFailed;
 
@@ -105,10 +105,10 @@ pub fn install_cli_binary(window: &mut Window, cx: &mut Context<Workspace>) {
                         |cx| {
                             cx.new(|cx| {
                                 MessageNotification::new(
-                                    "To add it yourself, run `sudo ln -sf /Applications/Kade.app/Contents/MacOS/cli /usr/local/bin/kade` in a terminal.",
+                                    "To add it yourself, run `sudo ln -sf /Applications/Kaido.app/Contents/MacOS/cli /usr/local/bin/kaido` in a terminal.",
                                     cx,
                                 )
-                                .with_title("Couldn't install the Kade CLI")
+                                .with_title("Couldn't install the Kaido CLI")
                             })
                         },
                     );
@@ -124,7 +124,7 @@ pub fn install_cli_binary(window: &mut Window, cx: &mut Context<Workspace>) {
                 Toast::new(
                     NotificationId::unique::<InstalledZedCli>(),
                     format!(
-                        "Installed `kade` to {}. You can launch {} from your terminal.",
+                        "Installed `kaido` to {}. You can launch {} from your terminal.",
                         path.to_string_lossy(),
                         ReleaseChannel::global(cx).display_name()
                     ),
@@ -134,5 +134,5 @@ pub fn install_cli_binary(window: &mut Window, cx: &mut Context<Workspace>) {
         })?;
         Ok(())
     })
-    .detach_and_prompt_err("Cannot install the Kade CLI", window, cx, |_, _, _| None);
+    .detach_and_prompt_err("Cannot install the Kaido CLI", window, cx, |_, _, _| None);
 }

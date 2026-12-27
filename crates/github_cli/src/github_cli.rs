@@ -1,5 +1,5 @@
-//! Makes the `gh` command in Kade's terminals and chats use the GitHub account of the repository it
-//! runs in. Kade's own `gh` (`main.rs`) comes first in their PATH, and starts the real one.
+//! Makes the `gh` command in Kaido's terminals and chats use the GitHub account of the repository it
+//! runs in. Kaido's own `gh` (`main.rs`) comes first in their PATH, and starts the real one.
 
 use anyhow::{Context as _, Result};
 use collections::HashMap;
@@ -9,19 +9,19 @@ use std::{
 };
 
 const PROGRAM_NAME: &str = if cfg!(windows) { "gh.exe" } else { "gh" };
-/// Not called `gh`, because it lies next to Kade, which can be in the PATH of other programs.
+/// Not called `gh`, because it lies next to Kaido, which can be in the PATH of other programs.
 const BUNDLED_NAME: &str = if cfg!(windows) {
-    "kade-gh.exe"
+    "kaido-gh.exe"
 } else {
-    "kade-gh"
+    "kaido-gh"
 };
 
-/// Holds nothing but Kade's `gh`, so that it hides no other program.
+/// Holds nothing but Kaido's `gh`, so that it hides no other program.
 fn folder() -> PathBuf {
     paths::data_dir().join("github_cli")
 }
 
-/// Puts Kade's `gh` into its folder. Reads and writes files, so it should run in the background.
+/// Puts Kaido's `gh` into its folder. Reads and writes files, so it should run in the background.
 pub fn install() -> Result<()> {
     let app = std::env::current_exe()?;
     let app_folder = app.parent().context("the app has no folder")?;
@@ -67,12 +67,12 @@ fn install_into(folder: &Path, bundled: &Path) -> Result<()> {
     std::fs::rename(&new, &program).context("could not put gh into its folder")
 }
 
-/// Whether `gh` follows the repository in Kade's terminals and chats.
+/// Whether `gh` follows the repository in Kaido's terminals and chats.
 pub fn is_installed() -> bool {
     folder().join(PROGRAM_NAME).is_file()
 }
 
-/// The PATH without Kade's own `gh`. The user's `gh` has to run with this, because it can be a script
+/// The PATH without Kaido's own `gh`. The user's `gh` has to run with this, because it can be a script
 /// that starts the next one it finds, and both would start each other forever.
 pub fn path_without(path: &OsStr, own_folder: &Path) -> Option<OsString> {
     let own_folder = own_folder.canonicalize().ok();
@@ -87,12 +87,12 @@ pub fn find_gh(path: &OsStr, own_folder: &Path) -> Option<PathBuf> {
     which::which_in("gh", Some(path), std::env::current_dir().ok()?).ok()
 }
 
-/// The `gh` that the user installed, in the PATH of Kade itself.
+/// The `gh` that the user installed, in the PATH of Kaido itself.
 pub fn gh_program() -> Option<PathBuf> {
     find_gh(&std::env::var_os("PATH")?, &folder())
 }
 
-/// Puts Kade's `gh` first in the PATH of a program that Kade starts.
+/// Puts Kaido's `gh` first in the PATH of a program that Kaido starts.
 pub fn add_to_environment(environment: &mut HashMap<String, String>) {
     if is_installed() {
         add_folder(environment, &folder());
@@ -147,7 +147,7 @@ mod tests {
     }
 
     #[test]
-    fn test_kades_gh_comes_first_and_finds_the_real_one() -> Result<()> {
+    fn test_kaidos_gh_comes_first_and_finds_the_real_one() -> Result<()> {
         let folder = tempfile::tempdir()?;
         let own = folder.path().join("own");
         let real = folder.path().join("real");

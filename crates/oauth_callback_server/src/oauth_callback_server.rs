@@ -33,7 +33,7 @@ pub fn oauth_callback_page(title: &str, message: &str, is_error: bool) -> String
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — Kade</title>
+<title>{title} — Kaido</title>
 <style>
   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
   body {{
@@ -98,7 +98,7 @@ pub fn oauth_callback_page(title: &str, message: &str, is_error: bool) -> String
   </div>
   <h1>{title}</h1>
   <p>{message}</p>
-  <div class="brand">Kade</div>
+  <div class="brand">Kaido</div>
 </div>
 </body>
 </html>"#,
@@ -308,7 +308,7 @@ mod server {
                         200,
                         oauth_callback_page(
                             "Authorization Successful",
-                            "You can close this tab and return to Kade.",
+                            "You can close this tab and return to Kaido.",
                             false,
                         ),
                     ),
@@ -318,7 +318,7 @@ mod server {
                             400,
                             oauth_callback_page(
                                 "Authorization Failed",
-                                "Something went wrong. Please try again from Kade.",
+                                "Something went wrong. Please try again from Kaido.",
                                 true,
                             ),
                         )

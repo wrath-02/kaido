@@ -1,14 +1,14 @@
 import { releases } from "../lib/releases";
 
 // Only these pages change with a release, so only they have a date.
-const released = releases[0].published_at.slice(0, 10);
+const released = releases[0]?.published_at.slice(0, 10);
 const pages: [path: string, changed?: string][] = [
   ["/", released],
   ["/install", released],
   ["/changelog", released],
   ["/shortcuts"],
   ["/claude-code-accounts"],
-  ["/kade-vs-zed"],
+  ["/kaido-vs-zed"],
 ];
 
 export const GET = ({ site }: { site: URL }) => {

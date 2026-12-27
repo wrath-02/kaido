@@ -674,9 +674,9 @@ impl PlayerPopover {
         let player = self.player.clone();
         v_flex()
             .gap_2()
-            .child(Label::new("Kade needs permission to control Spotify"))
+            .child(Label::new("Kaido needs permission to control Spotify"))
             .child(
-                Label::new("In System Settings, open Automation and turn on Spotify under Kade.")
+                Label::new("In System Settings, open Automation and turn on Spotify under Kaido.")
                     .size(LabelSize::Small)
                     .color(Color::Muted),
             )
@@ -706,7 +706,7 @@ impl PlayerPopover {
             return v_flex()
                 .gap_1()
                 .child(title("Nothing is playing"))
-                .child(note("Pick something below to play it in Kade."))
+                .child(note("Pick something below to play it in Kaido."))
                 .into_any_element();
         }
         if is_app_installed {
@@ -729,7 +729,7 @@ impl PlayerPopover {
         }
         v_flex()
             .gap_2()
-            .child(title("Play music in Kade"))
+            .child(title("Play music in Kaido"))
             .child(note(
                 "Log in with Spotify Premium. You don't need the Spotify app.",
             ))
@@ -776,9 +776,9 @@ impl PlayerPopover {
     fn render_free_account(&self, cx: &Context<Self>) -> AnyElement {
         let is_app_installed = self.player.read(cx).is_app_installed();
         let text = if is_app_installed {
-            "Search, playlists and playing music in Kade need Spotify Premium."
+            "Search, playlists and playing music in Kaido need Spotify Premium."
         } else {
-            "Playing music in Kade needs Spotify Premium. With the free Spotify app, you can play, \
+            "Playing music in Kaido needs Spotify Premium. With the free Spotify app, you can play, \
              pause and skip here."
         };
         v_flex()
@@ -829,7 +829,7 @@ impl PlayerPopover {
                                 .justify_between()
                                 .child(
                                     Label::new(if PLAYS_WITHOUT_APP {
-                                        "Search and play in Kade, with Premium"
+                                        "Search and play in Kaido, with Premium"
                                     } else {
                                         "Search, playlists and Liked Songs"
                                     })

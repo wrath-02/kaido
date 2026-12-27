@@ -144,7 +144,7 @@ impl Render for SpotifyButton {
                                 .size(IconSize::Small)
                                 .color(Color::Warning),
                         ),
-                    Tooltip::text("Kade Needs Permission to Control Spotify"),
+                    Tooltip::text("Kaido Needs Permission to Control Spotify"),
                 ),
             ),
             PlayerState::Active { track, .. } => {

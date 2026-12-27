@@ -593,7 +593,7 @@
     "context": "Workspace",
     "use_key_equivalents": true,
     "bindings": {
-      // Kade's own. Ctrl-Alt with a letter types symbols on many keyboards, so these avoid it.
+      // Kaido's own. Ctrl-Alt with a letter types symbols on many keyboards, so these avoid it.
       "shift-alt-m": "agent::ToggleChatWindow",
       "shift-alt-j": "jira_panel::ToggleFocus",
       "shift-alt-g": "pull_requests_panel::ToggleFocus",

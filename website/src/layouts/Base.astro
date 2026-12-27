@@ -2,7 +2,7 @@
 import "../styles/site.css";
 import font from "../assets/host-grotesk.woff2?url";
 import Logo from "../components/Logo.astro";
-import { REPOSITORY } from "../lib/releases";
+import { KADE, REPOSITORY } from "../lib/releases";
 interface Props { title: string; description: string; home?: boolean; noindex?: boolean; data?: object[] }
 const { title, description, home = false, noindex = false, data = [] } = Astro.props;
 const structured = JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replace(/</g, "\\u003c");
@@ -26,7 +26,7 @@ const current = (href: string) => (path === href ? "page" : undefined);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Kade" />
+    <meta property="og:site_name" content="Kaido" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -34,14 +34,14 @@ const current = (href: string) => (path === href ? "page" : undefined);
     <meta property="og:image" content={new URL("/og.png", Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kade, a fast code editor built around Claude Code and Git" />
+    <meta property="og:image:alt" content="Kaido, a fast code editor built around Claude Code and Git" />
     <meta name="twitter:card" content="summary_large_image" />
     {data.length > 0 && <script is:inline type="application/ld+json" set:html={structured} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="w">
-      <a class="home" href="/" aria-label="Kade home"><Logo /></a>
+      <a class="home" href="/" aria-label="Kaido home"><Logo /></a>
       <nav aria-label="Main">
         <a class="section" href="/#claude">Claude</a>
         <a class="section" href="/#git">Git</a>
@@ -55,13 +55,13 @@ const current = (href: string) => (path === href ? "page" : undefined);
     <footer>
       <div class="w">
         <p>
-          Kade is built on <a href="https://zed.dev">Zed</a> by Zed Industries and its contributors. It is not affiliated with
+          Kaido is based on <a href={KADE}>Kade</a> by Kartik Bhalla, and built on <a href="https://zed.dev">Zed</a> by Zed Industries and its contributors. It is not affiliated with
           or endorsed by Zed Industries, Anthropic, GitHub, Atlassian or Spotify. Their names and logos belong to them.
         </p>
         <nav aria-label="Footer">
           <a href="/install">Install</a>
           <a href="/claude-code-accounts">Claude accounts</a>
-          <a href="/kade-vs-zed">Kade and Zed</a>
+          <a href="/kaido-vs-zed">Kaido and Zed</a>
           <a href="/shortcuts">Shortcuts</a>
           <a href="/changelog">Changelog</a>
           <a href={REPOSITORY}>GitHub</a>

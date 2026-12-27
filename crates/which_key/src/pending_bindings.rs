@@ -617,7 +617,7 @@ mod tests {
             action_names.sort();
             assert_eq!(
                 action_names,
-                vec!["kade: open keymap", "kade: open settings"]
+                vec!["kaido: open keymap", "kaido: open settings"]
             );
             assert!(rows.iter().all(|row| !row.is_group));
         }
@@ -641,7 +641,7 @@ mod tests {
         assert_eq!(keys, vec![vec!["É"], vec!["é"]]);
         for row in rows {
             assert_eq!(text_for_keybinding_keystrokes(&row.keystrokes, cx), "É");
-            assert_eq!(row.action_name.as_ref(), "kade: open settings");
+            assert_eq!(row.action_name.as_ref(), "kaido: open settings");
             assert!(!row.is_group);
         }
     }
@@ -673,7 +673,7 @@ mod tests {
                 .collect::<Vec<_>>(),
             vec![
                 (parse_keystrokes("cmd-o"), "workspace: open", false),
-                (parse_keystrokes("cmd-s"), "kade: open keymap", false),
+                (parse_keystrokes("cmd-s"), "kaido: open keymap", false),
                 (
                     parse_keystrokes("cmd-o cmd-p"),
                     "workspace: reopen last picker",

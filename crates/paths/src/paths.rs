@@ -46,11 +46,11 @@ pub const APP_NAME_LOWERCASE: &str = {
     }
 };
 
-/// Zed's folders on Windows have its own name, so Kade needs another one to be installed next to
+/// Zed's folders on Windows have its own name, so Kaido needs another one to be installed next to
 /// it. [`APP_NAME`] stays, because it has to match the name of the binary.
-const WINDOWS_DIRECTORY_NAME: &str = "Kade";
+const WINDOWS_DIRECTORY_NAME: &str = "Kaido";
 
-/// On macOS, Zed keeps its log in the same folder, and Kade has always written to `Zed.log` there.
+/// On macOS, Zed keeps its log in the same folder, and Kaido has always written to `Zed.log` there.
 const LOG_NAME: &str = if cfg!(target_os = "windows") {
     WINDOWS_DIRECTORY_NAME
 } else {
@@ -66,14 +66,14 @@ static CUSTOM_DATA_DIR: OnceLock<PathBuf> = OnceLock::new();
 /// This is set once and cached for subsequent calls.
 /// On macOS, this is `~/Library/Application Support/Zed`.
 /// On Linux/FreeBSD, this is `$XDG_DATA_HOME/zed`.
-/// On Windows, this is `%LOCALAPPDATA%\Kade`.
+/// On Windows, this is `%LOCALAPPDATA%\Kaido`.
 static CURRENT_DATA_DIR: OnceLock<PathBuf> = OnceLock::new();
 
 /// The resolved config directory, combining custom override or platform defaults.
 /// This is set once and cached for subsequent calls.
 /// On macOS, this is `~/.config/zed`.
 /// On Linux/FreeBSD, this is `$XDG_CONFIG_HOME/zed`.
-/// On Windows, this is `%APPDATA%\Kade`.
+/// On Windows, this is `%APPDATA%\Kaido`.
 static CONFIG_DIR: OnceLock<PathBuf> = OnceLock::new();
 
 /// Returns the relative path to the zed_server directory on the ssh host.

@@ -51,7 +51,7 @@ const SUMMARY_FIELDS: [&str; 6] = [
     "assignee",
     "updated",
 ];
-const NOT_UNDERSTOOD: &str = "Jira sent an answer that Kade doesn't understand";
+const NOT_UNDERSTOOD: &str = "Jira sent an answer that Kaido doesn't understand";
 const URL_COMPONENT: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'-')
     .remove(b'_')
@@ -700,7 +700,7 @@ fn time_or_epoch(text: Option<&str>) -> OffsetDateTime {
         return OffsetDateTime::UNIX_EPOCH;
     };
     parse_time(text).unwrap_or_else(|| {
-        log::warn!("Jira sent a date that Kade doesn't understand: {text}");
+        log::warn!("Jira sent a date that Kaido doesn't understand: {text}");
         OffsetDateTime::UNIX_EPOCH
     })
 }
@@ -1360,7 +1360,7 @@ async fn start_request(
     let mut request = Request::builder()
         .method(method)
         .uri(url)
-        .header("User-Agent", "Kade")
+        .header("User-Agent", "Kaido")
         .follow_redirects(RedirectPolicy::NoFollow)
         .timeout(timeout);
     if let Some(authorization) = authorization {
@@ -1966,7 +1966,7 @@ impl JiraClient {
         let response = self.open_file(&content_path(attachment)?).await?;
 
         let folder = tempfile::Builder::new()
-            .prefix("kade-jira-")
+            .prefix("kaido-jira-")
             .tempdir()
             .context("could not create a temporary folder")?;
         let path = folder.path().join(safe_file_name(&attachment.name));

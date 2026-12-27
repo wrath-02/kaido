@@ -114,18 +114,18 @@ switch ($channel) {
         $explorerCommandClsid = "266f2cfe-1653-42af-b55c-fe3590c83871"
     }
     "dev" {
-        $appId = "{{92212ECD-899E-4E3E-BD5D-907C8A674D62}"
+        $appId = "{{8EB7C0EA-C214-44CC-A80D-E16BAC2928B8}"
         $appIconName = "app-icon-dev"
-        $appName = "Kade"
-        # Has to be the mutex that Kade itself creates, so that setup sees it running.
-        $appMutex = "Kade-Editor-Dev-Instance-Mutex"
-        $regValueName = "Kade"
-        $appUserId = "Kade.Kade"
-        $appShellNameShort = "&Kade"
+        $appName = "Kaido"
+        # Has to be the mutex that Kaido itself creates, so that setup sees it running.
+        $appMutex = "Kaido-Editor-Dev-Instance-Mutex"
+        $regValueName = "Kaido"
+        $appUserId = "Kaido.Kaido"
+        $appShellNameShort = "&Kaido"
         $explorerCommandClsid = $null
         # Not Zed.exe: Windows registers programs by file name, so Zed's would be overwritten.
-        $appExeName = "Kade"
-        $appSetupName = "Kade-$Architecture"
+        $appExeName = "Kaido"
+        $appSetupName = "Kaido-$Architecture"
     }
     default { throw "Can't bundle installer for $channel." }
 }
@@ -190,7 +190,7 @@ function BuildZedAndItsFriends {
     Copy-Item -Path ".\$CargoOutDir\zed.exe" -Destination "$innoDir\Zed.exe" -Force
     Copy-Item -Path ".\$CargoOutDir\cli.exe" -Destination "$innoDir\cli.exe" -Force
     Copy-Item -Path ".\$CargoOutDir\auto-update-helper.exe" -Destination "$innoDir\auto_update_helper.exe" -Force
-    Copy-Item -Path ".\$CargoOutDir\kade-gh.exe" -Destination "$innoDir\kade-gh.exe" -Force
+    Copy-Item -Path ".\$CargoOutDir\kaido-gh.exe" -Destination "$innoDir\kaido-gh.exe" -Force
 }
 
 function Assert-ReleaseSignature([string]$Path) {
@@ -326,16 +326,16 @@ function DownloadConpty {
 }
 
 function CollectFiles {
-    $commandName = if ($channel -eq 'dev') { "kade" } else { "zed" }
+    $commandName = if ($channel -eq 'dev') { "kaido" } else { "zed" }
     if ($channel -eq 'dev') {
         Move-Item -Path "$innoDir\Zed.exe" -Destination "$innoDir\$appExeName.exe" -Force
-        $launcher = [IO.File]::ReadAllText("$innoDir\zed.sh").Replace('/zed.exe', '/kade.exe')
+        $launcher = [IO.File]::ReadAllText("$innoDir\zed.sh").Replace('/zed.exe', '/kaido.exe')
         [IO.File]::WriteAllText("$innoDir\zed.sh", $launcher)
     }
     Move-Item -Path "$innoDir\cli.exe" -Destination "$innoDir\bin\$commandName.exe" -Force
     Move-Item -Path "$innoDir\zed.sh" -Destination "$innoDir\bin\$commandName" -Force
     Move-Item -Path "$innoDir\auto_update_helper.exe" -Destination "$innoDir\tools\auto_update_helper.exe" -Force
-    Move-Item -Path "$innoDir\kade-gh.exe" -Destination "$innoDir\tools\kade-gh.exe" -Force
+    Move-Item -Path "$innoDir\kaido-gh.exe" -Destination "$innoDir\tools\kaido-gh.exe" -Force
     if($Architecture -eq "aarch64") {
         New-Item -Type Directory -Path "$innoDir\arm64" -Force
         Move-Item -Path ".\conpty\build\native\runtimes\arm64\OpenConsole.exe" -Destination "$innoDir\arm64\OpenConsole.exe" -Force
@@ -470,7 +470,7 @@ if (-not $prebuilt) {
     GenerateLicenses
 }
 BuildZedAndItsFriends
-# Kade has no remote projects, so it has no server to build or to keep symbols of.
+# Kaido has no remote projects, so it has no server to build or to keep symbols of.
 if ($channel -ne 'dev') {
     BuildRemoteServer
 }

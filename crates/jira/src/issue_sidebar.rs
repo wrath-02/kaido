@@ -368,7 +368,7 @@ impl Render for LineEditor {
 #[derive(Clone, Debug, PartialEq)]
 enum MenuItem {
     Empty,
-    /// The user of Kade, listed first to save typing a name.
+    /// The user of Kaido, listed first to save typing a name.
     Me(User),
     User(User),
     Choice(Choice),

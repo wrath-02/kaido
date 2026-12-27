@@ -19,7 +19,7 @@ required-features = ["cli"]
 
 [features]
 no-bundled-uninstall = ["cli"]
-# The script that `--uninstall` runs removes Zed and its data, not Kade.
+# The script that `--uninstall` runs removes Zed and its data, not Kaido.
 default = ["cli", "no-bundled-uninstall"]
 cli = [
     "dep:askpass",

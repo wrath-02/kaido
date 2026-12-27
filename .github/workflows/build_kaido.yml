@@ -1,7 +1,7 @@
-# Builds the Kade installer for Windows and the DMG for Macs with an Apple chip.
+# Builds the Kaido installer for Windows and the DMG for Macs with an Apple chip.
 # Runs for tags that start with "build-", or by hand once this file is on the default branch.
 # Tags that start with "build-windows-" leave out the DMG.
-name: Build Kade
+name: Build Kaido
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: build-kade-${{ github.ref }}
+  group: build-kaido-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -41,7 +41,7 @@ jobs:
         run: &windows_target |
           Get-PSDrive -PSProvider FileSystem | Format-Table Name, Free
           $drive = Get-PSDrive -PSProvider FileSystem | Sort-Object Free -Descending | Select-Object -First 1
-          $folder = Join-Path $drive.Root 'kade-target'
+          $folder = Join-Path $drive.Root 'kaido-target'
           New-Item -ItemType Directory -Force $folder | Out-Null
           New-Item -ItemType Junction -Path target -Target $folder | Out-Null
       - name: Generate the license list
@@ -65,8 +65,8 @@ jobs:
           ./script/bundle-windows.ps1 -PrebuiltDev
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: Kade-x86_64.exe
-          path: target/Kade-x86_64.exe
+          name: Kaido-x86_64.exe
+          path: target/Kaido-x86_64.exe
           if-no-files-found: error
           retention-days: 14
 
@@ -92,7 +92,7 @@ jobs:
         run: ./script/bundle-mac aarch64-apple-darwin
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: Kade-aarch64.dmg
+          name: Kaido-aarch64.dmg
           path: target/aarch64-apple-darwin/release/Zed-aarch64.dmg
           if-no-files-found: error
           retention-days: 14

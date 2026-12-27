@@ -109,7 +109,7 @@ impl ChatWindow {
         });
     }
 
-    /// Opens the chat window again if it was open when Kade quit.
+    /// Opens the chat window again if it was open when Kaido quit.
     pub fn restore(multi_workspace: Entity<MultiWorkspace>, cx: &mut App) {
         if cx.has_global::<RestoredChatWindow>() {
             return;
@@ -136,7 +136,7 @@ impl ChatWindow {
         }
     }
 
-    /// `focus` is false when Kade starts, where the code window comes first.
+    /// `focus` is false when Kaido starts, where the code window comes first.
     fn open(multi_workspace: Entity<MultiWorkspace>, focus: bool, cx: &mut App) {
         let saved = SavedChatWindow::read(cx);
         let code_window = multi_workspace.read(cx).own_window();

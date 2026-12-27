@@ -32,7 +32,7 @@ pub struct OpenRecentProject {
 actions!(
     zed,
     [
-        /// Show the Kade welcome screen
+        /// Show the Kaido welcome screen
         ShowWelcome
     ]
 );
@@ -451,9 +451,9 @@ impl Render for WelcomePage {
         };
 
         let welcome_label = if self.fallback_to_recent_projects {
-            "Welcome back to Kade"
+            "Welcome back to Kaido"
         } else {
-            "Welcome to Kade"
+            "Welcome to Kaido"
         };
 
         h_flex()

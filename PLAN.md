@@ -15,14 +15,14 @@ Update this file when a step finishes or a decision changes.
 | Commit messages through Claude | Done, confirmed by the user |
 | Claude usage in the status bar | Done, waiting for the user to try it |
 | **3. Git editor: VS Code style plus GitLens features** | **In progress, see the slices below** |
-| Darker theme (Kade Mocha Dark) and the flat layout | Done, installed by the user |
+| Darker theme (Kaido Mocha Dark) and the flat layout | Done, installed by the user |
 | File History section, and the GitHub account in the status bar | Done, waiting for the user to try them |
 | PDFs, videos and phone photos open in a tab | Done, waiting for the user to try it |
 | Inline assist with Claude | After step 3, plan it first |
 | **4. Agent window rework** | Built from the approved mockup, waiting for the user to try it |
 | Chat in its own window | Built, waiting for the user to try it |
 | Spotify in the status bar | Built, waiting for the user to try it |
-| Kade for Windows | Works in a debug build. The installer is next, see "Windows" |
+| Kaido for Windows | Works in a debug build. The installer is next, see "Windows" |
 | Things to take up on the Mac | Open, see "To take up on the Mac" |
 | Fixes to the look | Done, waiting for the user to try them, see "Fixes to the look" |
 | Claude Duet | Parked: no way to integrate it was found |
@@ -151,7 +151,7 @@ fork, so it is new.
 
 ### Removing Zed's own agent
 
-The `agent` crate (95,000 lines) is Zed's agent, which Kade never starts on purpose. Used by `agent_ui`,
+The `agent` crate (95,000 lines) is Zed's agent, which Kaido never starts on purpose. Used by `agent_ui`,
 `sidebar`, `settings_ui`, `zed`, and by tests of `remote_server` and `benchmarks`.
 
 Still in the way:
@@ -176,7 +176,7 @@ comes after the features.
 
 ## Step 4: agent window
 
-The model is the Claude desktop app. Kade is only a wrapper around Claude Code, reached through the
+The model is the Claude desktop app. Kaido is only a wrapper around Claude Code, reached through the
 `claude-agent-acp` adapter. In `crates/agent_ui/src/conversation_view`:
 
 - **Connection:** ACP v2 (`acp-beta` is always on), which editing and forking need. The adapter runs
@@ -188,11 +188,11 @@ The model is the Claude desktop app. Kade is only a wrapper around Claude Code, 
 - **Context** (`context_chips.rs`): nothing is sent unless the user adds it. The selection, terminal text
   and the open file are only offered, except for stray characters and matches of the find bar. Added lines,
   files and folders are in a row above the message box and go with the next message. Files are read when it
-  is sent. A click on an added item opens it, and images show a preview. `@` mentions and pasted images stay in the text. Added items are lost when Kade restarts.
+  is sent. A click on an added item opens it, and images show a preview. `@` mentions and pasted images stay in the text. Added items are lost when Kaido restarts.
 - **Escape** (`stop_confirmation.rs`): only a second press within 3 seconds stops the agent.
 - **Sub-agents** (`subagent_strip.rs`, `subagent_side_view.rs`): a row each above the message box, and
   their work opens beside the chat from 900 pixels wide, otherwise in its place.
-- **Chats** (`sidebar/src/chat_list.rs`): includes chats that Kade did not start. They are listed from
+- **Chats** (`sidebar/src/chat_list.rs`): includes chats that Kaido did not start. They are listed from
   agents that are already connected, and get a record only once opened.
 
 ## Chat window
@@ -219,13 +219,13 @@ can break it without a conflict:
 
 The work happens on a Windows PC, on the branch `windows` (from `dev`). The Mac keeps its own copy for
 Mac builds, and both stay in sync through GitHub. The findings below come from reading the code on
-2026-12-25. **Kade was never compiled for Windows**, so step 1 can find more.
+2026-12-25. **Kaido was never compiled for Windows**, so step 1 can find more.
 
 ### What is broken
 
 | | Problem | Where |
 | --- | --- | --- |
-| Serious | Kade shares its settings and data folders with Zed, because `APP_NAME` is "Zed". On the Mac only the settings folder is separate (`~/.config/zed-fork`). Zed rejects settings that only Kade knows | `crates/paths/src/paths.rs` |
+| Serious | Kaido shares its settings and data folders with Zed, because `APP_NAME` is "Zed". On the Mac only the settings folder is separate (`~/.config/zed-fork`). Zed rejects settings that only Kaido knows | `crates/paths/src/paths.rs` |
 | Serious | The check for an instance that is already running uses the name of Zed's development build, so opening one can bring up the other | `app_identifier` in `crates/release_channel/src/lib.rs`, `crates/zed/src/zed/windows_only_instance.rs` |
 | Serious | The installer, the `.ico` files, the version details and the app ID are Zed's. The app ID in the installer must match `app_id` in `release_channel` | `script/bundle-windows.ps1`, `crates/zed/resources/windows/`, `crates/windows_resources` |
 | Serious | Chats look for `claude`, not `claude.exe`, and read the version from the target of a link, which Windows may not have. Then the older copy inside the adapter runs | `crates/project/src/claude_executable.rs` |
@@ -240,12 +240,12 @@ window has its own title bar and window buttons, which need a try too.
 ### Steps
 
 1. **Compile.** `cargo check -p zed`, then fix the errors. Run the tests of the crates that changed.
-2. **Make it Kade.** Its own folders, instance name, app ID, icon and installer, so that it can be
+2. **Make it Kaido.** Its own folders, instance name, app ID, icon and installer, so that it can be
    installed next to Zed. Don't change the folders on the Mac: people have their chats there.
 3. **Claude.** Find Claude Code, then try signing in, chats and completions.
 4. **The rest of the list:** shortcuts, search paths and tests.
 5. **Try everything by hand:** the chat window, the installer, updating over an older version, and
-   Kade next to Zed. Everything that needs no code of its own has to work here: the search panel with
+   Kaido next to Zed. Everything that needs no code of its own has to work here: the search panel with
    replace, the chat list, diffs, images in commits, Jira, pull requests and the icons.
 6. **Everything the Mac version has.** The user wants the same features on Windows, so these are part
    of the job. One at a time, in this order, each tried by the user before the next:
@@ -254,14 +254,14 @@ window has its own title bar and window buttons, which need a try too.
    3. HEIC and AVIF photos
    4. Videos, in files and in Jira issues
 
-### What makes it Kade on Windows
+### What makes it Kaido on Windows
 
 Only the Dev channel changes, and nothing changes on the Mac.
 
-- Folders are `%APPDATA%\Kade` and `%LOCALAPPDATA%\Kade`. `APP_NAME` stays "Zed", because it has to
+- Folders are `%APPDATA%\Kaido` and `%LOCALAPPDATA%\Kaido`. `APP_NAME` stays "Zed", because it has to
   match the name of the binary.
-- The instance name is `Kade-Editor-Dev` and the app ID is `Kade.Kade`.
-- The installed program is `Kade.exe` and the command is `kade`, so that neither overwrites what an
+- The instance name is `Kaido-Editor-Dev` and the app ID is `Kaido.Kaido`.
+- The installed program is `Kaido.exe` and the command is `kaido`, so that neither overwrites what an
   installed Zed registers.
 - The installer has its own ID, shows no Zed terms, and leaves `zed://` links to Zed. It is not
   signed.
@@ -273,17 +273,17 @@ Fixed, but not tried by the user yet:
 - "Move Back" and the usage button in the chat window: Windows drags the window by any press in the
   title bar that nothing takes. Anything new in a title bar needs
   `on_mouse_down(.., cx.stop_propagation())` around it.
-- Several copies of Kade ran at once, because the Dev channel skipped the check. Release builds check
+- Several copies of Kaido ran at once, because the Dev channel skipped the check. Release builds check
   now. Debug builds still don't, and have an instance name of their own.
 - The automatic Claude account ran the copy inside the adapter instead of the user's Claude Code.
   Fixed on both systems.
 - Chats started in a terminal were missing from the list, because of the `\\?\` in front of paths.
-- Most features had no shortcut on Windows. They do now, see `docs/kade/shortcuts.md`.
-- A second Claude account needed Node.js. It runs on the one that Kade downloads.
+- Most features had no shortcut on Windows. They do now, see `docs/kaido/shortcuts.md`.
+- A second Claude account needed Node.js. It runs on the one that Kaido downloads.
 - The new version notice for Claude Code didn't appear for the automatic account.
 - Links to files in a chat showed `/C:/...`.
-- Language servers kept running after Kade was closed, which wasted memory and blocked builds.
-- New installs on Windows use Kade Mocha Dark as their dark theme.
+- Language servers kept running after Kaido was closed, which wasted memory and blocked builds.
+- New installs on Windows use Kaido Mocha Dark as their dark theme.
 - Messages called the app Zed, on the Mac too. The name stays where it means Zed itself: its
   account, plans and hosted models, the Zed Agent, its keymap and the names of commands.
 
@@ -292,15 +292,15 @@ Still to do:
 - **Installer:** `script/bundle-windows.ps1` needs PowerShell 7 and Inno Setup 6, and was never run.
   `script/smoke-windows-installer.ps1` still expects Zed's names, but only runs in GitHub Actions.
 - **Trying by hand:** PDFs, videos, Spotify and `gh` in a real build.
-- **Check the last "zed" changes.** They were committed without compiling: `kade --uninstall` is gone,
-  "Install CLI" leaves `zed://` links alone, commands show as `kade:`, the settings files say Kade, and
-  the log on Windows is `Kade.log`. Run the tests of `command_palette`, `which_key`, `paths` and `cli`,
+- **Check the last "zed" changes.** They were committed without compiling: `kaido --uninstall` is gone,
+  "Install CLI" leaves `zed://` links alone, commands show as `kaido:`, the settings files say Kaido, and
+  the log on Windows is `Kaido.log`. Run the tests of `command_palette`, `which_key`, `paths` and `cli`,
   and `./script/clippy`.
 - **Import from Zed,** for both systems. Mockup `31-import-from-zed.png`, approved.
   - A Zed button on the welcome page, next to VS Code and Cursor (`basics_page.rs` in
     `crates/onboarding`). It opens a list to choose from: settings, shortcuts, themes and snippets, and
     extensions.
-  - Kade's own settings are backed up first. Logins are not copied, and Zed's files are only read.
+  - Kaido's own settings are backed up first. Logins are not copied, and Zed's files are only read.
   - Zed's folders on Windows are `%APPDATA%\Zed` and `%LOCALAPPDATA%\Zed`. On the Mac the data folder is
     already shared, so mostly the settings and shortcuts in `~/.config/zed` are left to import.
 - **Faster Claude start,** for both systems: built, not measured or tried in the app yet.
@@ -317,16 +317,16 @@ Still to do:
   - Tried and not worth it: joining the adapter's 326 files into one with `esbuild` (0.3 s at most), and
     Node's compile cache.
 
-`auto_update_helper` and `explorer_command` still look for `Zed.exe`. That is fine: Kade never updates
+`auto_update_helper` and `explorer_command` still look for `Zed.exe`. That is fine: Kaido never updates
 itself, and its installer leaves out the Explorer menu. Change them before adding either.
 
-Close Kade before building it if it has this repository open. Its language server keeps files in
+Close Kaido before building it if it has this repository open. Its language server keeps files in
 `target` open, and the build then stops with `LNK1104`.
 
 ### `gh` follows the project's account
 
-`gh` in Kade's terminals and Claude chats acts as the account chosen for the current repository. Kade
-ships a small program, `kade-gh` (`crates/github_cli`). At start, Kade copies it as `gh` into a folder
+`gh` in Kaido's terminals and Claude chats acts as the account chosen for the current repository. Kaido
+ships a small program, `kaido-gh` (`crates/github_cli`). At start, Kaido copies it as `gh` into a folder
 of its own, and puts that folder first in the PATH of its terminals and chats only. On each run it
 looks up the repository's account and runs the real `gh` with that account's token.
 
@@ -337,7 +337,7 @@ looks up the repository's account and runs the real `gh` with that account's tok
 
 ### Shortcuts
 
-Kade's own shortcuts are built in on both systems, in `default-macos.json` and `default-windows.json`. On
+Kaido's own shortcuts are built in on both systems, in `default-macos.json` and `default-windows.json`. On
 the Mac, the ones that only match VS Code are in `macos/vscode.json`, so other keymaps don't change.
 
 `script/limit-target-size.ps1` is the Windows version of the script that keeps `target` small.
@@ -351,18 +351,18 @@ tried yet, so test each one with a small program before building on it.
 - **PDFs:** built with `Windows.Data.Pdf` (`pdf_windows.rs`).
 - **Spotify, on both the Mac and Windows:** built for Windows. On the Mac
   `PLAYS_WITHOUT_APP` keeps it off, see "To take up on the Mac". The app is only needed without a
-  login. With Premium, Kade plays the music itself.
+  login. With Premium, Kaido plays the music itself.
 
-  | App | Login | What Kade shows |
+  | App | Login | What Kaido shows |
   |---|---|---|
   | No | None | Two choices: log in with Premium, or get the app for play, pause and skip |
   | Yes | None | The song, play, pause and skip through the app, and "Log in for more" |
-  | Any | Premium | Everything through the Web API. Kade plays the music and is a device of its own |
+  | Any | Premium | Everything through the Web API. Kaido plays the music and is a device of its own |
   | Yes | Free | The controls of the app, and a note that the rest needs Premium |
-  | No | Free | Says that playing in Kade needs Premium, offers the app and "Log Out" |
+  | No | Free | Says that playing in Kaido needs Premium, offers the app and "Log Out" |
 
   - A free account can only log in with the client ID of someone who has Premium and who added it
-    (five people at most). Otherwise Spotify answers every request with 403. Kade
+    (five people at most). Otherwise Spotify answers every request with 403. Kaido
     then shows the screen for free accounts.
   - Playing: Spotify's Web Playback SDK in a small hidden web page (WebView2 on Windows, WKWebView on
     the Mac), because the songs are copy-protected. Tested on Windows with a small program: a hidden
@@ -372,19 +372,19 @@ tried yet, so test each one with a small program before building on it.
     commercial projects.
   - The login needs the extra permission `streaming`, so everyone has to log in once more.
   - `/me` no longer says whether the account has Premium. The SDK reports `account_error` without it.
-  - Spotify doesn't say how many requests it allows. So Kade only asks what other devices play while
+  - Spotify doesn't say how many requests it allows. So Kaido only asks what other devices play while
     the player is open or a song is playing, and stops for a while when Spotify says so.
   - The app on Windows: `GlobalSystemMediaTransportControlsSessionManager` controls it without a login
     and reports changes, which `playback_changes.rs` needs. Only use the session that belongs to
     Spotify, never the one of a browser. The Mac keeps using AppleScript.
 - **HEIC and AVIF photos:** built with the Windows Imaging Component (`image_store.rs`). The photos need
   "HEIF Image Extensions" and "HEVC Video Extensions" (HEIC, can cost a little) or "AV1 Video
-  Extension" (AVIF) from the Microsoft Store. Kade names them when a photo doesn't open. Not tried with
+  Extension" (AVIF) from the Microsoft Store. Kaido names them when a photo doesn't open. Not tried with
   the extensions yet.
 - **Videos:** built with `Windows.Media.Playback` (`video_windows.rs`). It hands over each frame, which
   becomes an image. 1080p at 60 frames a second kept up in a test. Larger videos are made smaller.
 
-GitHub Actions: `build_kade.yml` builds the Windows installer and the Mac DMG, and runs a few checks, for
+GitHub Actions: `build_kaido.yml` builds the Windows installer and the Mac DMG, and runs a few checks, for
 tags that start with `build-`. Tags that start with `build-windows-` leave out the DMG, because free Mac runners are often not available. "Run workflow" appears once the file is on `dev`. The files are attached
 to the run, unsigned. Zed's own workflows stay in `.github/workflows` for easier merging, but are turned
 off in the repository's settings. After merging from Zed, turn off new ones too.
@@ -392,9 +392,9 @@ off in the repository's settings. After merging from Zed, turn off new ones too.
 ### Setting up
 
 - What to install: `docs/src/development/windows.md`. Skip PostgreSQL.
-- Clone to a short path such as `C:\kade`, with `git config --global core.longpaths true`.
-- Until step 2 is done, start Kade with a folder of its own:
-  `cargo run -- --user-data-dir C:\kade-data`.
+- Clone to a short path such as `C:\kaido`, with `git config --global core.longpaths true`.
+- Until step 2 is done, start Kaido with a folder of its own:
+  `cargo run -- --user-data-dir C:\kaido-data`.
 - Cargo never cleans up `target`. Watch its size: it passed 50 GB on the Mac.
 - If the download of `webrtc-sys` times out, build again.
 
@@ -419,18 +419,18 @@ Check:
 - **PDFs and videos.** Their code moved to `pdf_mac.rs` and `video_mac.rs` in `crates/media_viewer`. It
   should work as before.
 - **Spotify.** The app is still controlled as before, but `player.rs` changed around it. Switch
-  devices five times in a row in the Devices tab: Kade now tries again when Spotify answers with a
+  devices five times in a row in the Devices tab: Kaido now tries again when Spotify answers with a
   server error.
-- **`gh` in a terminal: open.** Checked with zsh: a login shell reads the profile after Kade sets the PATH,
-  so a profile that adds Homebrew or `~/.local/bin` in front hides Kade's `gh`. Keep the wrapper
+- **`gh` in a terminal: open.** Checked with zsh: a login shell reads the profile after Kaido sets the PATH,
+  so a profile that adds Homebrew or `~/.local/bin` in front hides Kaido's `gh`. Keep the wrapper
   `~/.local/bin/gh` until this is fixed, because it does the same. Both together work. The PATH has to be set after the
-  profile, for example with a `ZDOTDIR` of Kade's own. Claude's shell can have the same problem.
-- **The DMG.** `script/bundle-mac` now also builds, signs and copies `kade-gh`.
-- **Messages** that said Zed say Kade.
-- **The `kade` command.** "Install CLI" now creates `/usr/local/bin/kade` instead of `zed`. An older `zed`
-  link made by Kade stays until it is deleted by hand.
-- **`kade --uninstall`** is refused, because its script removed Zed and its data. "Install CLI" no
-  longer makes `zed://` links open in Kade. A Mac that already ran it can keep the old link setting.
+  profile, for example with a `ZDOTDIR` of Kaido's own. Claude's shell can have the same problem.
+- **The DMG.** `script/bundle-mac` now also builds, signs and copies `kaido-gh`.
+- **Messages** that said Zed say Kaido.
+- **The `kaido` command.** "Install CLI" now creates `/usr/local/bin/kaido` instead of `zed`. An older `zed`
+  link made by Kaido stays until it is deleted by hand.
+- **`kaido --uninstall`** is refused, because its script removed Zed and its data. "Install CLI" no
+  longer makes `zed://` links open in Kaido. A Mac that already ran it can keep the old link setting.
 
 Build:
 
@@ -462,12 +462,12 @@ Build:
 Decided by the user, and the same as on Windows now. Not tried in the app on the Mac yet:
 
 - The automatic Claude account runs the user's own Claude Code, with the notice about new versions.
-- Other accounts run on the Node.js that Kade downloads.
-- Kade's shortcuts are built in.
+- Other accounts run on the Node.js that Kaido downloads.
+- Kaido's shortcuts are built in.
 
 ## Fixes to the look
 
-For both systems. Fixed on the Mac and checked in off-screen pictures in Kade Mocha Dark and One Light,
+For both systems. Fixed on the Mac and checked in off-screen pictures in Kaido Mocha Dark and One Light,
 waiting for the user to try them. Not tried on Windows.
 
 - **A box inside the box in inputs.** Some inputs painted a background of their own. They are see-through
@@ -498,11 +498,12 @@ waiting for the user to try them. Not tried on Windows.
 - Completions use Sonnet, not Haiku. If that is too slow, discuss it.
 - Usage numbers come from Claude Code's `get_usage` control request. It was found by testing, so a
   Claude Code update may break it.
-- The editor is called **Kade**, with a K whose arms curve like git branches (source files in
-  `../kade-logo`). Only the Dev channel is renamed, because the other channel names refer to the real
+- The editor is called **Kaido**, with a white dragon on black as its logo (`docs/kaido/logo.svg`).
+  It is a fork of Kade. Logins for Jira and Spotify are still saved under Kade's name, so that they
+  are not lost. Only the Dev channel is renamed, because the other channel names refer to the real
   Zed apps. The data folder, bundle identifier, crate names and program file keep their names, so
   existing data still loads and upstream still merges. The command to
-  type is `kade` everywhere. "Zed Agent", "Zed Pro" and the Zed keymap also keep theirs.
+  type is `kaido` everywhere. "Zed Agent", "Zed Pro" and the Zed keymap also keep theirs.
 - Removed: Zed sign-in, collaboration, Vim mode, the debugger UI, notebooks, SSH/WSL/dev container
   projects, every other completion provider, and the Cursor agent.
 - Audio files (MP3, WAV, M4A, AAC, FLAC) play in a tab and in Jira issues, through the same player as
@@ -531,6 +532,6 @@ waiting for the user to try them. Not tried on Windows.
 - `extensions_ui` test `test_suggestion_returns_after_failed_install` fails on this machine. The
   cause is probably local, but that is not confirmed.
 - `~/.local/bin/gh` is a wrapper that runs `gh` as the account chosen for the current repository, the
-  same setting that Kade's account menu writes. Shells that do not load `~/.zshrc` may miss it, so
+  same setting that Kaido's account menu writes. Shells that do not load `~/.zshrc` may miss it, so
   check with `gh api user --jq .login` first. Never use `gh auth switch`. Push only when asked.
 - Never remove the two review lines at the top of `README.md` (see `AGENTS.md`).

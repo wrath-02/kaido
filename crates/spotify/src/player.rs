@@ -34,7 +34,7 @@ const PAUSE_AFTER_LIMIT: Duration = Duration::from_secs(60);
 /// How long Spotify can still answer with the old shuffle state after it was changed.
 const SHUFFLE_DELAY: Duration = Duration::from_secs(3);
 const PLAYER_START_TIMEOUT: Duration = Duration::from_secs(15);
-/// What macOS answers when the user has not allowed Kade to control Spotify.
+/// What macOS answers when the user has not allowed Kaido to control Spotify.
 #[cfg(not(target_os = "windows"))]
 const NOT_ALLOWED_ERROR: &str = "-1743";
 
@@ -43,7 +43,7 @@ pub(crate) enum Command {
     PlayPause,
     Next,
     Previous,
-    /// Not a toggle, because Kade can know the state before Spotify reports it.
+    /// Not a toggle, because Kaido can know the state before Spotify reports it.
     SetShuffle(bool),
     Seek(Duration),
 }
@@ -126,7 +126,7 @@ pub(crate) struct Player {
     had_api: bool,
     web_player: Option<WebPlayer>,
     web_player_task: Option<Task<()>>,
-    /// The ID of Kade as a device, once its own player is ready.
+    /// The ID of Kaido as a device, once its own player is ready.
     own_device: Option<SharedString>,
     /// Then the own player reports every change.
     plays_here: bool,
@@ -314,7 +314,7 @@ impl Player {
         log::error!("The Spotify player failed: {error}");
         let was_playing = self.plays_here;
         self.stop_web_player();
-        self.error = Some("Kade can't play music itself right now".into());
+        self.error = Some("Kaido can't play music itself right now".into());
         if was_playing {
             self.refresh(CHANGE_DELAY, cx);
         }
@@ -382,7 +382,7 @@ impl Player {
         }
     }
 
-    /// Plays on the device that is active, or else in Kade.
+    /// Plays on the device that is active, or else in Kaido.
     pub fn play(&mut self, play: Play, api: WebApi, cx: &mut Context<Self>) -> Task<Result<()>> {
         let executor = cx.background_executor().clone();
         if !PLAYS_WITHOUT_APP {

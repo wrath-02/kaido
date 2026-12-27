@@ -184,7 +184,7 @@ pub fn initial_user_settings_content() -> Cow<'static, str> {
     // Only on Windows so far. The Mac keeps the theme it always started with.
     if cfg!(windows) {
         content
-            .replace("\"One Dark\"", "\"Kade Mocha Dark\"")
+            .replace("\"One Dark\"", "\"Kaido Mocha Dark\"")
             .into()
     } else {
         content

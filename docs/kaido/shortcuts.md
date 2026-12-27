@@ -1,10 +1,10 @@
-# Kade shortcuts
+# Kaido shortcuts
 
 Print the [one-page cheat sheet](./shortcuts.pdf).
 
 ⌘ Cmd · ⌥ Option · ⌃ Control · ⇧ Shift
 
-These are built in. They assume the VS Code keymap: add `"base_keymap": "VSCode"` to `~/.config/zed-fork/settings.json`. Shortcuts in **bold** are Kade's own, or changed from Zed's.
+These are built in. They assume the VS Code keymap: add `"base_keymap": "VSCode"` to `~/.config/zed-fork/settings.json`. Shortcuts in **bold** are Kaido's own, or changed from Zed's.
 
 If you copied shortcuts from an older version into your own `keymap.json`, they keep working and you can remove them.
 

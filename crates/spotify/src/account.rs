@@ -15,6 +15,7 @@ use std::{
 };
 use util::ResultExt as _;
 
+/// Has the name of Kade, which Kaido is based on, because another one would lose saved logins.
 const CREDENTIALS_URL: &str = "kade-spotify://accounts.spotify.com";
 const CLIENT_ID_KEY: &str = "spotify_client_id";
 /// Has to be entered in the user's Spotify app. Spotify accepts any port for this address.

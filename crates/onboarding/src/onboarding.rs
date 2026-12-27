@@ -301,7 +301,7 @@ impl Render for Onboarding {
                                     .child(
                                         v_flex()
                                             .child(
-                                                Headline::new("Welcome to Kade")
+                                                Headline::new("Welcome to Kaido")
                                                     .size(HeadlineSize::Small),
                                             )
                                             .child(

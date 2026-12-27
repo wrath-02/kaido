@@ -872,7 +872,7 @@ impl Render for ConfigurationView {
             .child(api_key_control)
             .child(
                 Label::new(format!(
-                    "You can also set the {API_KEY_ENV_VAR_NAME} environment variable and restart Kade."
+                    "You can also set the {API_KEY_ENV_VAR_NAME} environment variable and restart Kaido."
                 ))
                 .size(LabelSize::Small)
                 .color(Color::Muted).mt_1p5(),

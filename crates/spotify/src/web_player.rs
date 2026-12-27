@@ -33,7 +33,7 @@ mod system {
 #[serde(tag = "type", content = "value", rename_all = "snake_case")]
 pub(crate) enum WebPlayerEvent {
     TokenNeeded,
-    /// Kade is a device now, with this ID.
+    /// Kaido is a device now, with this ID.
     Ready(SharedString),
     NotReady,
     /// `None` when the music goes on somewhere else.
@@ -73,7 +73,7 @@ impl WebPlayer {
             .collect::<Vec<_>>()
             .join(",");
         self.page
-            .run_script(format!("window.kade.{function}({arguments})"));
+            .run_script(format!("window.kaido.{function}({arguments})"));
     }
 }
 

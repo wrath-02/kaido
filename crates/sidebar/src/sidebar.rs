@@ -370,7 +370,7 @@ struct ThreadEntry {
     worktrees: Vec<ThreadItemWorktreeInfo>,
     diff_stats: DiffStats,
     message_match: Option<claude_completion::ChatMatch>,
-    /// Started outside of Kade and not opened here yet, so it has no stored metadata.
+    /// Started outside of Kaido and not opened here yet, so it has no stored metadata.
     is_from_terminal: bool,
 }
 
@@ -8612,7 +8612,7 @@ impl Sidebar {
         render_import_onboarding_banner(
             "acp",
             "Looking for threads from external agents?",
-            "Import threads from agents like Claude Agent, Codex, and more, whether started in Kade or another client.",
+            "Import threads from agents like Claude Agent, Codex, and more, whether started in Kaido or another client.",
             if verbose_labels {
                 "Import Threads from External Agents"
             } else {

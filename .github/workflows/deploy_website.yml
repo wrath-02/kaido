@@ -1,4 +1,4 @@
-# Rebuilds kade.kartikbhalla.dev after a release, so that its downloads and changelog are current.
+# Rebuilds Kaido's website after a release, so that its downloads and changelog are current.
 # Commits to main don't need this: Vercel builds them by itself.
 name: Deploy website
 
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   deploy:
     name: Ask Vercel for a new build
-    if: github.repository == 'kartikbhalla12/kade'
+    if: github.repository == 'wrath-02/kaido'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

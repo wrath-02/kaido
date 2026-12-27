@@ -79,7 +79,7 @@ impl Player {
             let item = match content_type {
                 Some(content_type) => {
                     // The value of `AVURLAssetOverrideMIMETypeKey`. The constant itself is
-                    // missing on macOS 13, where using it would keep Kade from starting.
+                    // missing on macOS 13, where using it would keep Kaido from starting.
                     let key = NSString::from_str("AVURLAssetOutOfBandMIMETypeKey");
                     let content_type = NSString::from_str(content_type);
                     let options: Retained<NSDictionary<NSString, AnyObject>> =
