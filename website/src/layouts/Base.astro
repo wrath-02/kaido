@@ -1,6 +1,6 @@
 ---
 import "../styles/site.css";
-import font from "../assets/host-grotesk.woff2?url";
+import font from "../assets/archivo.woff2?url";
 import Logo from "../components/Logo.astro";
 import { KADE, REPOSITORY } from "../lib/releases";
 interface Props { title: string; description: string; home?: boolean; noindex?: boolean; data?: object[] }
@@ -19,8 +19,8 @@ const current = (href: string) => (path === href ? "page" : undefined);
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {!noindex && <meta name="robots" content="max-image-preview:large, max-snippet:-1" />}
-    <meta name="theme-color" content="#09090f" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#cf2618" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -40,7 +40,8 @@ const current = (href: string) => (path === href ? "page" : undefined);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="w">
+    <header>
+      <div class="w">
       <a class="home" href="/" aria-label="Kaido home"><Logo /></a>
       <nav aria-label="Main">
         <a class="section" href="/#claude">Claude</a>
@@ -50,6 +51,7 @@ const current = (href: string) => (path === href ? "page" : undefined);
         <a href="/changelog" aria-current={current("/changelog")}>Changelog</a>
         <a href={REPOSITORY}>GitHub</a>
       </nav>
+      </div>
     </header>
     <main id="main" class={home ? "landing" : "w page"}><slot /></main>
     <footer>

@@ -1,8 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Shot from "../components/Shot.astro";
-import Features from "../components/Features.astro";
-import Labels from "../components/Labels.astro";
+import Dragon from "../components/Dragon.astro";
 import { mac, windows, version, REPOSITORY } from "../lib/releases";
 import { faq } from "../data/faq";
 import { software, website, faqPage } from "../lib/structured";
@@ -11,109 +10,107 @@ const questions = faqPage(faq);
 <Base home title="Kaido: a code editor for Claude Code on Mac and Windows"
   description="Kaido is a free, open source code editor built around Claude Code, with side chats, a VS Code style Git panel, pull requests and Jira. A fork of Zed."
   data={[software, website, questions]}>
-  <div class="w">
-    <h1>A fast code editor built around Claude Code and&nbsp;Git</h1>
-    <div class="row">
-      <p>Kaido is a free, open source fork of Zed. It uses the Claude login you already have, so there is no API key and no Zed account.</p>
+  <div class="hero red">
+    <Dragon />
+    <div class="w">
+      <h1>Your code, with Claude right beside it</h1>
+      <p class="lead">Kaido is a free, open source code editor built around Claude Code and Git. It uses the Claude login you already have, so there is no API key and no extra account.</p>
       <div class="buttons">
-        <a class="alt" href="#windows">{windows ? "Get it for Windows" : "Windows: coming soon"}</a>
         <a class="b" href="#get">{mac ? "Download for Mac" : "Get Kaido"}</a>
+        <a class="alt" href="#windows">{windows ? "Get it for Windows" : "Windows: coming soon"}</a>
       </div>
     </div>
-    <Features />
-    <figure><Shot name="hero" phone alt="Kaido with a file open on the left, a Claude chat with its edits in the middle and the chat list on the right" eager /><Labels /></figure>
-    <ol class="key" id="clean">
-      <li><b>Folded work</b>What Claude finished takes one line.</li>
-      <li><b>Edits as cards</b>See the change, then open the file.</li>
-      <li><b>Your context</b>The open file is only sent if you add it.</li>
-      <li><b>Claude limit</b>How much is used, and when it resets.</li>
-      <li><b>Chat list</b>With chats you started in the terminal.</li>
-    </ol>
+  </div>
+  <div class="w first">
+    <Shot name="hero" phone alt="Kaido with a file open on the left, a Claude chat with its edits in the middle and the chat list on the right" eager />
+    <ul class="key">
+      <li><b>Short chats</b>Work that Claude finished folds into one line.</li>
+      <li><b>Edits you can read</b>Each change is a card. Open the file from there.</li>
+      <li><b>You pick the context</b>The open file is only sent if you add it.</li>
+      <li><b>Your limit in sight</b>See how much is used, and when it resets.</li>
+    </ul>
   </div>
 
   <section class="w" id="claude">
-    <div class="head"><h2>Ask about the work while Claude does&nbsp;it</h2><p class="lead">A side chat knows the running chat and can read your files. It can’t change anything, and it doesn’t interrupt.</p></div>
+    <div class="head"><h2>Ask questions while Claude keeps working</h2><p class="lead">A side chat knows the running chat and can read your files. It can’t change anything, and it doesn’t interrupt.</p></div>
     <Shot name="sidechat" phone alt="A side chat with two questions and answers next to a running chat" />
-    <div class="two after">
-      <dl>
+    <div class="split after">
+      <Shot name="chatsearch" alt="The chat list, searched for the word discount, with matches in titles and messages" />
+      <dl class="grid">
         <div><dt>Sub-agents</dt><dd>Each one has its own row. Click it to follow the work beside the chat.</dd></div>
         <div><dt>Search in chats</dt><dd>Finds what you and Claude wrote, and opens the chat at that message.</dd></div>
-        <div id="popout"><dt>Second monitor</dt><dd>Move the chats to a window of their own. Files you click open in the other one.</dd></div>
+        <div><dt>Second monitor</dt><dd>Move the chats to a window of their own. Files you click open in the other one.</dd></div>
         <div><dt>Edit and fork</dt><dd>Change an earlier message, or continue from it in a new chat.</dd></div>
-        <div id="accounts"><dt>Several accounts</dt><dd>One Claude login for work, one for home. Each project remembers its own. <a href="/claude-code-accounts">How it works</a></dd></div>
+        <div><dt>Several accounts</dt><dd>One Claude login for work, one for home. Each project remembers its own. <a href="/claude-code-accounts">How it works</a></dd></div>
         <div><dt>While you type</dt><dd>Completions and commit messages come from Claude too.</dd></div>
       </dl>
-      <Shot name="chatsearch" alt="The chat list, searched for the word discount, with matches in titles and messages" />
     </div>
   </section>
 
-  <section class="w two" id="git">
-    <div>
-      <h2>Stage one line, not the whole file</h2>
-      <p class="lead below">The buttons to stage and restore sit beside the line numbers, so they never cover the code you are reading.</p>
-      <Shot name="stage" phone alt="A changed line with its stage and restore buttons to the left of the line number" />
-      <dl class="after-small">
-        <div><dt>Two groups</dt><dd>Staged and unstaged changes stay apart, as in VS Code.</dd></div>
-        <div><dt>Commit graph</dt><dd>Check out, branch, cherry-pick, revert or reset from any commit.</dd></div>
-        <div><dt>Line history</dt><dd>Select a few lines and step through every revision of them.</dd></div>
-        <div><dt>GitHub accounts</dt><dd>One for each project. The gh command uses it too.</dd></div>
-      </dl>
-    </div>
-    <Shot name="panel" alt="The Git panel with staged and unstaged changes, the commit graph and the history of a file" />
-  </section>
-
-  <section id="work">
-    <div class="w head"><h2>Review pull requests next to the code</h2><p class="lead">Read, comment, approve and merge without a browser tab. If a comment asks for a fix, hand it to Claude.</p></div>
-    <div class="band"><Shot plain name="review" phone alt="The changed files of a pull request, with the menu to comment, approve or request changes" /></div>
-    <div class="w cols3">
-      <div><h3>Apply suggestions</h3><p>One click puts a reviewer’s suggestion into the file.</p></div>
-      <div><h3>Review with Claude</h3><p>Get a first read of the changes before you start.</p></div>
-      <div><h3>Check out the branch</h3><p>Run it, with the review still open in its tab.</p></div>
+  <section class="black" id="git">
+    <div class="w split">
+      <Shot name="panel" alt="The Git panel with staged and unstaged changes, the commit graph and the history of a file" />
+      <div>
+        <h2>Commit exactly the lines you mean</h2>
+        <p class="lead">Stage or restore a single line. The buttons sit beside the line numbers, so they never cover the code you are reading.</p>
+        <Shot name="stage" phone alt="A changed line with its stage and restore buttons to the left of the line number" />
+        <dl class="grid">
+          <div><dt>Two groups</dt><dd>Staged and unstaged changes stay apart, as in VS Code.</dd></div>
+          <div><dt>Commit graph</dt><dd>Check out, branch, cherry-pick, revert or reset from any commit.</dd></div>
+          <div><dt>Line history</dt><dd>Select a few lines and step through every revision of them.</dd></div>
+          <div><dt>GitHub accounts</dt><dd>One for each project. The gh command uses it too.</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <section class="jira">
-    <div>
-      <h2>Start from the Jira issue</h2>
-      <p class="lead below-small">“Work on This with Claude” opens a chat that already knows the issue.</p>
-      <p class="soft">Search and filter issues, edit their fields, change the status and comment. Photos, videos and audio play inside the issue, and Jira keys in commit messages open it.</p>
+  <section class="w" id="work">
+    <div class="head"><h2>Reviews and issues, without the browser tabs</h2><p class="lead">Read, comment, approve and merge pull requests in the editor. If a comment asks for a fix, hand it to Claude.</p></div>
+    <Shot name="review" phone alt="The changed files of a pull request, with the menu to comment, approve or request changes" />
+    <ul class="key three">
+      <li><b>Apply suggestions</b>One click puts a reviewer’s suggestion into the file.</li>
+      <li><b>Review with Claude</b>Get a first read of the changes before you start.</li>
+      <li><b>Check out the branch</b>Run it, with the review still open in its tab.</li>
+    </ul>
+    <div class="split wide after">
+      <div>
+        <h3 class="big">Start from the Jira issue</h3>
+        <p>“Work on This with Claude” opens a chat that already knows the issue.</p>
+        <p>Search and filter issues, edit their fields, change the status and comment. Photos, videos and audio play inside the issue, and Jira keys in commit messages open it.</p>
+      </div>
+      <Shot name="jira" phone alt="A Jira issue open in Kaido, with its description, subtasks and attachments" />
     </div>
-    <Shot name="jira" phone alt="A Jira issue open in Kaido, with its description, subtasks and attachments" />
   </section>
 
-  <section class="w search" id="search">
-    <div>
-      <h2>Search that stays open</h2>
-      <p class="lead below-small">Results sit in a panel, so you can go through them while you edit.</p>
-      <p class="soft">Choose which files to include or leave out, <code>node_modules</code> too. Replace one match, one file or everything, and see each change first.</p>
-    </div>
-    <Shot name="search" alt="The search panel, limited to changed files in the src folder" />
-    <Shot name="replace" alt="The search panel previewing a replacement in two files" />
-  </section>
-
-  <section class="w small" id="spotify">
-    <Shot name="spotify" alt="The Spotify player with playlists" />
-    <div>
-      <h2>Fewer reasons to leave the window</h2>
-      <dl class="after-small">
+  <section class="grey" id="search">
+    <div class="w">
+      <div class="head"><h2>Find it, change it, keep typing</h2><p class="lead">Search results sit in a panel. Choose which files to include or leave out, <code>node_modules</code> too, and see each replacement before you make it.</p></div>
+      <div class="panels">
+        <Shot name="search" alt="The search panel, limited to changed files in the src folder" />
+        <Shot name="replace" alt="The search panel previewing a replacement in two files" />
+        <Shot name="spotify" alt="The Spotify player with playlists" />
+      </div>
+      <dl class="grid four after" id="spotify">
+        <div><dt>VS Code shortcuts</dt><dd>Keep the ones you know. Kaido adds a few for chats, projects and Git. <a href="/shortcuts">See them all</a></dd></div>
         <div><dt>Spotify</dt><dd>Play, pause and skip from the status bar. With Premium, also search, playlists, Liked Songs and devices.</dd></div>
         <div><dt>PDFs and video</dt><dd>They open in a tab, like any other file. So do audio files.</dd></div>
         <div><dt>Phone photos</dt><dd>HEIC and AVIF open too. Windows may need an extension from the Microsoft Store for them.</dd></div>
-        <div><dt>VS Code shortcuts</dt><dd>Keep the ones you know. Kaido adds a few for chats, projects and Git. <a href="/shortcuts">See them all</a></dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="w"><p class="out"><b>What Kaido leaves out of Zed:</b> telemetry, collaboration, remote projects, Vim mode, the debugger and notebooks. If you need those, <b>Zed is the better choice.</b></p><p class="more"><a href="/kaido-vs-zed">Kaido and Zed compared</a></p></section>
+  <section class="w"><p class="out">Kaido leaves out Zed’s telemetry, collaboration, remote projects, Vim mode, debugger and notebooks. If you need those, Zed is the better choice.</p><p class="more"><a href="/kaido-vs-zed">Kaido and Zed compared</a></p></section>
 
   <section class="w faq">
     <h2>Questions</h2>
-    <dl>
+    <dl class="grid">
       {faq.map(({ question, answer }) => <div><dt>{question}</dt><dd set:html={answer} /></div>)}
     </dl>
   </section>
 
-  <section class="w" id="get">
+  <section class="red" id="get">
+    <Dragon />
+    <div class="w">
     <h2>Get Kaido</h2>
     <div class="get">
       <div id="mac">
@@ -150,6 +147,7 @@ const questions = faqPage(faq);
           <p class="note">The first Windows version comes with the next release. <a href={`${REPOSITORY}/releases`}>Watch the releases on GitHub</a> to hear about it.</p>
         )}
       </div>
+    </div>
     </div>
   </section>
 </Base>
