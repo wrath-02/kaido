@@ -5336,6 +5336,7 @@ dependencies = [
  "extension_host",
  "extension_suggest",
  "fs",
+ "futures",
  "fuzzy",
  "git",
  "gpui",
@@ -5354,8 +5355,10 @@ dependencies = [
  "settings",
  "strum",
  "telemetry",
+ "theme",
  "theme_settings",
  "ui",
+ "url",
  "util",
  "workspace",
  "zed_actions",
@@ -16393,7 +16396,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "16257adbfaef1ee58b1363bdc0664c9b8e1e30aed86049635fb5f147d065a9c0"
 dependencies = [
  "log",
- "termcolor",
  "time",
 ]
 
@@ -17667,35 +17669,45 @@ dependencies = [
  "anyhow",
  "clap",
  "collections",
+ "fs",
+ "futures",
  "gpui",
- "indexmap 2.14.2",
+ "gpui_http_client",
+ "gpui_platform",
  "log",
- "palette",
  "serde",
  "serde_json",
  "serde_json_lenient",
- "simplelog",
+ "settings",
  "strum",
  "theme",
  "theme_settings",
- "vscode_theme",
+ "url",
+ "util",
 ]
 
 [[package]]
 name = "theme_selector"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
+ "collections",
  "editor",
  "fs",
+ "futures",
  "fuzzy",
  "gpui",
+ "gpui_http_client",
  "log",
+ "menu",
+ "paths",
  "picker",
  "project",
  "serde_json",
  "settings",
  "telemetry",
  "theme",
+ "theme_importer",
  "theme_settings",
  "ui",
  "util",
@@ -19068,15 +19080,6 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
-
-[[package]]
-name = "vscode_theme"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b3666211944f2e6ba2c359bc9efc1891157e910b1b11c3900892ea9f18179d2"
-dependencies = [
- "serde",
-]
 
 [[package]]
 name = "vsimd"

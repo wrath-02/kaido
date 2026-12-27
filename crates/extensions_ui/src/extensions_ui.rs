@@ -1,4 +1,5 @@
 mod components;
+mod extension_details;
 mod extension_suggestions;
 mod extension_version_selector;
 
@@ -42,6 +43,7 @@ use workspace::{
 use zed_actions::ExtensionCategoryFilter;
 
 use crate::components::{ExtensionCard, extension_provides_label};
+use crate::extension_details::ExtensionDetailsPage;
 use crate::extension_version_selector::{
     ExtensionVersionSelector, ExtensionVersionSelectorDelegate,
 };
@@ -386,6 +388,15 @@ enum FetchDebounce {
     WhenSearching,
 }
 
+pub(crate) fn repository_icon(
+    provider_registry: &Arc<GitHostingProviderRegistry>,
+    repository_url: &str,
+) -> IconName {
+    parse_git_remote_url(Arc::clone(provider_registry), repository_url)
+        .map(|(provider, _)| ui::git_hosting_provider_icon(provider.name().as_str()))
+        .unwrap_or(IconName::Link)
+}
+
 pub struct ExtensionsPage {
     workspace: WeakEntity<Workspace>,
     extension_store: Entity<ExtensionStore>,
@@ -477,9 +488,25 @@ impl ExtensionsPage {
     }
 
     fn get_repository_icon(&self, repository_url: &str) -> IconName {
-        parse_git_remote_url(Arc::clone(&self.provider_registry), repository_url)
-            .map(|(provider, _)| ui::git_hosting_provider_icon(provider.name().as_str()))
-            .unwrap_or(IconName::Link)
+        repository_icon(&self.provider_registry, repository_url)
+    }
+
+    fn open_details(
+        &self,
+        extension_id: Arc<str>,
+        metadata: Option<ExtensionMetadata>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let workspace = self.workspace.clone();
+        // The workspace reads this page when it adds an item, so this has to be done first.
+        window.defer(cx, move |window, cx| {
+            workspace
+                .update(cx, |workspace, cx| {
+                    ExtensionDetailsPage::open(extension_id, metadata, workspace, window, cx);
+                })
+                .log_err();
+        });
     }
 
     fn on_extension_installed(
@@ -751,6 +778,7 @@ impl ExtensionsPage {
             } => {
                 let extension = self.installed_search_results.get(index)?;
                 let manifest = extension.manifest.clone();
+                let extension_id = manifest.id.clone();
                 let repository_icon = manifest
                     .repository
                     .as_deref()
@@ -759,7 +787,10 @@ impl ExtensionsPage {
                     ExtensionCard::for_dev(manifest, extension_store)
                 } else {
                     ExtensionCard::for_installed(manifest, extension_store)
-                };
+                }
+                .on_open_details(cx.listener(move |this, _, window, cx| {
+                    this.open_details(extension_id.clone(), None, window, cx);
+                }));
                 return Some(match repository_icon {
                     Some(icon) => card.repository_icon(icon),
                     None => card,
@@ -774,8 +805,12 @@ impl ExtensionsPage {
 
         let extension = self.remote_extensions.get(remote_index)?;
         let weak_self = cx.weak_entity();
+        let metadata = extension.clone();
         Some(
             ExtensionCard::for_remote(extension, extension_store, cx)
+                .on_open_details(cx.listener(move |this, _, window, cx| {
+                    this.open_details(metadata.id.clone(), Some(metadata.clone()), window, cx);
+                }))
                 .repository_icon(self.get_repository_icon(&extension.manifest.repository))
                 .context_menu(move |extension_id, authors, window, cx| {
                     let this = weak_self.upgrade()?;
@@ -1369,12 +1404,33 @@ impl Render for ExtensionsPage {
                             .justify_between()
                             .child(Headline::new("Extensions").size(HeadlineSize::Large))
                             .child(
-                                Button::new("install-dev-extension", "Install Dev Extension")
-                                    .style(ButtonStyle::Outlined)
-                                    .size(ButtonSize::Medium)
-                                    .on_click(|_event, window, cx| {
-                                        window.dispatch_action(Box::new(InstallDevExtension), cx)
-                                    }),
+                                h_flex()
+                                    .gap_1p5()
+                                    .child(
+                                        Button::new("vscode-themes", "VS Code Themes")
+                                            .style(ButtonStyle::Outlined)
+                                            .size(ButtonSize::Medium)
+                                            .on_click(|_event, window, cx| {
+                                                window.dispatch_action(
+                                                    Box::new(
+                                                        zed_actions::theme_selector::InstallVsCodeTheme,
+                                                    ),
+                                                    cx,
+                                                )
+                                            }),
+                                    )
+                                    .child(
+                                        Button::new(
+                                            "install-dev-extension",
+                                            "Install Dev Extension",
+                                        )
+                                        .style(ButtonStyle::Outlined)
+                                        .size(ButtonSize::Medium)
+                                        .on_click(|_event, window, cx| {
+                                            window
+                                                .dispatch_action(Box::new(InstallDevExtension), cx)
+                                        }),
+                                    ),
                             ),
                     )
                     .child(

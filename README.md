@@ -61,6 +61,8 @@ To write a new pull request or issue, Kaido opens the browser.
 ### Look
 
 - The Kaido Mocha Dark theme, a flat layout and one set of thin icons.
+- **VS Code themes:** search [Open VSX](https://open-vsx.org) for color themes made for VS Code, and install them with one click. Open the command palette and choose `theme selector: install vs code theme`.
+- **Extensions:** click one to see its README, changelog and downloads before you install it.
 
 ### Removed
 

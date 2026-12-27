@@ -1,4 +1,4 @@
 mod extension_card;
 
 pub use extension_card::ExtensionCard;
-pub(crate) use extension_card::extension_provides_label;
+pub(crate) use extension_card::{extension_provides_label, provided_feature_labels};

@@ -8,6 +8,10 @@ license = "GPL-3.0-or-later"
 [lints]
 workspace = true
 
+[lib]
+path = "src/theme_importer.rs"
+doctest = false
+
 [[bin]]
 name = "theme-importer"
 path = "src/main.rs"
@@ -16,15 +20,24 @@ path = "src/main.rs"
 anyhow.workspace = true
 clap.workspace = true
 collections.workspace = true
+fs.workspace = true
+futures.workspace = true
 gpui.workspace = true
-indexmap.workspace = true
+gpui_platform.workspace = true
+http_client.workspace = true
 log.workspace = true
-palette.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 serde_json_lenient.workspace = true
-simplelog = { workspace = true, features = ["termcolor"] }
+settings.workspace = true
 strum.workspace = true
 theme.workspace = true
 theme_settings.workspace = true
-vscode_theme = "0.2.0"
+url.workspace = true
+util.workspace = true
+
+[dev-dependencies]
+fs = { workspace = true, features = ["test-support"] }
+gpui = { workspace = true, features = ["test-support"] }
+http_client = { workspace = true, features = ["test-support"] }
+util = { workspace = true, features = ["test-support"] }

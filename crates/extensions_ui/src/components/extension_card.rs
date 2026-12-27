@@ -3,13 +3,14 @@ use std::{collections::BTreeSet, sync::Arc};
 use cloud_api_types::{ExtensionApiManifest, ExtensionMetadata, ExtensionProvides};
 use extension::{ExtensionManifest, SchemaVersion};
 use extension_host::{ExtensionOperation, ExtensionStatus, ExtensionStore};
-use gpui::{Anchor, ElementId, Entity, Point, SharedString, prelude::*};
+use gpui::{Anchor, ClickEvent, ElementId, Entity, Point, SharedString, prelude::*};
 use release_channel::ReleaseChannel;
 use ui::{Chip, ContextMenu, PopoverMenu, Tooltip, prelude::*, utils::format_number_with_commas};
 
 type ContextMenuBuilder = Box<
     dyn Fn(Arc<str>, SharedString, &mut Window, &mut App) -> Option<Entity<ContextMenu>> + 'static,
 >;
+type OpenDetailsHandler = Box<dyn Fn(&ClickEvent, &mut Window, &mut App) + 'static>;
 type ExtensionCardActions = [Option<Button>; 3];
 
 /// Local state of a published extension, derived from the `ExtensionStore`.
@@ -99,6 +100,7 @@ pub struct ExtensionCard {
     details: ExtensionCardDetails,
     actions: ExtensionCardActions,
     context_menu: Option<ContextMenuBuilder>,
+    on_open_details: Option<OpenDetailsHandler>,
 }
 
 impl ExtensionCard {
@@ -149,6 +151,7 @@ impl ExtensionCard {
             details,
             actions,
             context_menu: None,
+            on_open_details: None,
         }
     }
 
@@ -173,6 +176,7 @@ impl ExtensionCard {
             details,
             actions,
             context_menu: None,
+            on_open_details: None,
         }
     }
 
@@ -404,6 +408,19 @@ impl ExtensionCard {
         self
     }
 
+    /// The buttons to install or manage the extension, for use outside of the card.
+    pub fn actions(self) -> impl Iterator<Item = Button> {
+        self.actions.into_iter().flatten()
+    }
+
+    pub fn on_open_details(
+        mut self,
+        handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        self.on_open_details = Some(Box::new(handler));
+        self
+    }
+
     pub fn context_menu(
         mut self,
         builder: impl Fn(Arc<str>, SharedString, &mut Window, &mut App) -> Option<Entity<ContextMenu>>
@@ -414,7 +431,7 @@ impl ExtensionCard {
     }
 }
 
-fn provided_feature_labels(
+pub(crate) fn provided_feature_labels(
     provides: impl IntoIterator<Item = ExtensionProvides>,
 ) -> Vec<&'static str> {
     provides
@@ -597,6 +614,7 @@ impl RenderOnce for ExtensionCard {
             details,
             actions,
             context_menu,
+            on_open_details,
         } = self;
         let ExtensionCardDetails {
             id,
@@ -615,11 +633,13 @@ impl RenderOnce for ExtensionCard {
         let is_overridden = source.is_overridden();
         let repository_button_id = SharedString::from(format!("repository-{id}"));
         let context_menu_button_id = SharedString::from(format!("more-{id}"));
+        let card_id = SharedString::from(format!("extension-card-{id}"));
         let context_menu_extension_id = id;
         let context_menu_authors = authors.clone();
 
         div().w_full().child(
             v_flex()
+                .id(card_id)
                 .mt_4()
                 .w_full()
                 .h(rems_from_px(110_f32))
@@ -629,6 +649,11 @@ impl RenderOnce for ExtensionCard {
                 .border_1()
                 .border_color(cx.theme().colors().border_variant)
                 .rounded_md()
+                .when_some(on_open_details, |card, on_open_details| {
+                    card.cursor_pointer()
+                        .hover(|style| style.border_color(cx.theme().colors().border_focused))
+                        .on_click(on_open_details)
+                })
                 .child(
                     h_flex()
                         .gap_2()

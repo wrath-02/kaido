@@ -434,6 +434,14 @@ pub mod theme_selector {
         /// A list of theme names to filter the theme selector down to.
         pub themes_filter: Option<Vec<String>>,
     }
+
+    gpui::actions!(
+        theme_selector,
+        [
+            /// Searches Open VSX for color themes made for VS Code and installs them.
+            InstallVsCodeTheme
+        ]
+    );
 }
 
 pub mod icon_theme_selector {

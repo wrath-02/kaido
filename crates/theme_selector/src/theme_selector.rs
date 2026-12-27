@@ -1,4 +1,5 @@
 mod icon_theme_selector;
+mod vscode_themes;
 
 use fs::Fs;
 use fuzzy::{StringMatch, StringMatchCandidate, match_strings};
@@ -20,6 +21,7 @@ use workspace::{ModalView, Workspace, ui::HighlightedLabel, with_active_or_new_w
 use zed_actions::{ExtensionCategoryFilter, Extensions};
 
 use crate::icon_theme_selector::{IconThemeSelector, IconThemeSelectorDelegate};
+use crate::vscode_themes::VsCodeThemes;
 
 actions!(
     theme_selector,
@@ -41,6 +43,21 @@ pub fn init(cx: &mut App) {
         with_active_or_new_workspace(cx, move |workspace, window, cx| {
             toggle_icon_theme_selector(workspace, &action, window, cx);
         });
+    });
+    cx.on_action(|_: &zed_actions::theme_selector::InstallVsCodeTheme, cx| {
+        with_active_or_new_workspace(cx, toggle_vscode_themes);
+    });
+}
+
+fn toggle_vscode_themes(
+    workspace: &mut Workspace,
+    window: &mut Window,
+    cx: &mut Context<Workspace>,
+) {
+    let fs = workspace.app_state().fs.clone();
+    let workspace_handle = cx.weak_entity();
+    workspace.toggle_modal(window, cx, |window, cx| {
+        VsCodeThemes::new(fs, workspace_handle, window, cx)
     });
 }
 
@@ -706,19 +723,32 @@ impl PickerDelegate for ThemeSelectorDelegate {
                             cx.open_url("https://zed.dev/docs/themes");
                         })),
                 )
-                .child(h_flex().gap_2().children(compare_button).child(
-                    Button::new("more-themes", "Install Themes").on_click(cx.listener({
-                        move |_, _, window, cx| {
-                            window.dispatch_action(
-                                Box::new(Extensions {
-                                    category_filter: Some(ExtensionCategoryFilter::Themes),
-                                    id: None,
-                                }),
-                                cx,
-                            );
-                        }
-                    })),
-                ))
+                .child(
+                    h_flex()
+                        .gap_2()
+                        .children(compare_button)
+                        .child(Button::new("vscode-themes", "VS Code Themes").on_click(
+                            |_, window, cx| {
+                                window.dispatch_action(
+                                    Box::new(zed_actions::theme_selector::InstallVsCodeTheme),
+                                    cx,
+                                );
+                            },
+                        ))
+                        .child(
+                            Button::new("more-themes", "Install Themes").on_click(cx.listener({
+                                move |_, _, window, cx| {
+                                    window.dispatch_action(
+                                        Box::new(Extensions {
+                                            category_filter: Some(ExtensionCategoryFilter::Themes),
+                                            id: None,
+                                        }),
+                                        cx,
+                                    );
+                                }
+                            })),
+                        ),
+                )
                 .into_any_element(),
         )
     }
