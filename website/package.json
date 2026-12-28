@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "update-releases": "node scripts/update-releases.mjs"
+    "update-releases": "node scripts/update-releases.mjs",
+    "update-kade-releases": "node scripts/update-kade-releases.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3",

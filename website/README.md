@@ -12,6 +12,8 @@ The site of Kaido, built with [Astro](https://astro.build). In this folder:
 
 `npm run update-releases` refreshes `src/data/releases.json`, which is only used if GitHub can't be reached during a build.
 
+The changelog also lists the versions of Kade. After merging Kade into Kaido, run `npm run update-kade-releases`. New ones are shown as "In the next version of Kaido" until Kaido has another release.
+
 ## Setting it up on Vercel
 
 1. Import the repository as a new project, with `website` as the **Root Directory** and `main` as the production branch. Keep "Include files outside the root directory" on.

@@ -1,4 +1,5 @@
 import saved from "../data/releases.json";
+import savedKade from "../data/kade-releases.json";
 
 export const REPOSITORY = "https://github.com/wrath-02/kaido";
 
@@ -27,6 +28,18 @@ async function load(): Promise<Release[]> {
 }
 
 export const releases = await load();
+
+interface KadeRelease {
+  tag_name: string; published_at: string; html_url: string; body: string;
+  /** Kaido's newest release when this was merged, which doesn't have it yet. */
+  merged_after: string | null;
+}
+
+// Only the ones that were merged into Kaido, so they are not read from GitHub.
+export const kadeReleases = (savedKade as KadeRelease[]).map((release) => ({
+  ...release,
+  isInKaido: release.merged_after !== releases[0]?.tag_name,
+}));
 
 // Empty until the first release.
 const latest: Release | undefined = releases[0];

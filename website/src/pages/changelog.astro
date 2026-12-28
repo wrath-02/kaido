@@ -2,15 +2,13 @@
 import { Marked } from "marked";
 import Base from "../layouts/Base.astro";
 import { breadcrumbs } from "../lib/structured";
-import { releases } from "../lib/releases";
-// The release notes also repeat how to install Kaido, which the home page explains.
+import { KADE, kadeReleases, releases } from "../lib/releases";
 const marked = new Marked();
-const entries = releases.map((release) => ({
-  ...release,
-  version: release.tag_name.replace(/^v/, ""),
-  date: new Date(release.published_at),
-  html: marked.parse(
-    release.body
+// The release notes also repeat how to install the app, which the home page explains. What an old
+// version of Kade could not do yet is left out, because later versions can do some of it.
+const toHtml = (body: string, hasOldLimits = false) =>
+  marked.parse(
+    (hasOldLimits ? body.replace(/^### Not there yet[^]*?(?=^## )/m, "") : body)
       .replace(/\r/g, "")
       .split(/^(?=## )/m)
       .filter((section) => !/^## (Before you start|Install|License)/.test(section))
@@ -18,21 +16,31 @@ const entries = releases.map((release) => ({
       .replace(/^## New\s*$/m, "")
       .replace(/^## /gm, "### ")
       .replace(/^!\[.*\]\(.*\)\s*$/gm, "")
-      .replace(/^Kaido doesn't update itself\..*$/m, ""),
-  ) as string,
-}));
-const newest = entries[0]?.version;
+      .replace(/^(Kaido|Kade) doesn't update itself\..*$/m, ""),
+  ) as string;
+const entries = [
+  ...releases.map((release) => ({
+    ...release, app: "Kaido", id: release.tag_name, note: undefined, html: toHtml(release.body),
+  })),
+  ...kadeReleases.map((release, index) => ({
+    ...release, app: "Kade", id: `kade-${release.tag_name}`,
+    note: release.isInKaido ? "Included in Kaido" : "In the next version of Kaido",
+    html: toHtml(release.body, index > 0),
+  })),
+].sort((a, b) => b.published_at.localeCompare(a.published_at));
+const newest = releases[0]?.tag_name.replace(/^v/, "");
 const format = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 ---
-<Base title={newest ? `Kaido changelog: what’s new in ${newest}` : "Kaido changelog"} description={`What changed in ${newest ? `Kaido ${newest} and every version before it` : "each version of Kaido"}. Kaido is a free code editor built around Claude Code, for macOS and Windows.`}
+<Base title={newest ? `Kaido changelog: what’s new in ${newest}` : "Kaido changelog"} description={`What changed in ${newest ? `Kaido ${newest} and every version before it, with those of Kade, which it is based on` : "each version of Kaido"}. Kaido is a free code editor built around Claude Code, for macOS and Windows.`}
   data={[breadcrumbs("Changelog", "/changelog")]}>
   <h1>Changelog</h1>
   {newest
     ? <div class="row"><p>Kaido doesn’t update itself. Download the newest version and install it over the old one. Your settings and chats stay.</p><a class="b" href="/#get">Get Kaido {newest}</a></div>
     : <p>Kaido has no release yet.</p>}
+  <p class="origin">Kaido is a fork of <a href={KADE}>Kade</a> by Kartik Bhalla. Kade’s versions are listed too, in their own words. Each one says if its features are already in Kaido.</p>
   {entries.map((entry) => (
-    <article class="release" id={entry.tag_name}>
-      <header><h2>{entry.version}</h2><time datetime={entry.published_at}>{format.format(entry.date)}</time><a href={entry.html_url}>On GitHub</a></header>
+    <article class="release" id={entry.id}>
+      <header><h2><small>{entry.app}</small> {entry.tag_name.replace(/^v/, "")}</h2><time datetime={entry.published_at}>{format.format(new Date(entry.published_at))}</time>{entry.note && <span>{entry.note}</span>}<a href={entry.html_url}>On GitHub</a></header>
       <div class="notes" set:html={entry.html} />
     </article>
   ))}
