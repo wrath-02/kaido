@@ -15,6 +15,11 @@
         },
     };
 
+    const mediaKeyCommands = ["resume", "pause", "nextTrack", "previousTrack"];
+    window.addEventListener("message", ({ data }) => {
+        if (mediaKeyCommands.includes(data?.kaidoMediaKey)) window.kaido.run(data.kaidoMediaKey);
+    });
+
     function toTrack(state) {
         const track = state?.track_window?.current_track;
         if (!track) return null;

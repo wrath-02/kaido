@@ -17,6 +17,7 @@ use objc2_web_kit::{
 };
 
 const PAGE: &str = include_str!("web_player.html");
+const MEDIA_KEYS: &str = include_str!("media_keys.js");
 /// Spotify only plays in a page with an encrypted address. Nothing is loaded from this one.
 const PAGE_ORIGIN: &str = "https://kaido-spotify.localhost/";
 const MESSAGE_HANDLER: &str = "kaido";
@@ -129,6 +130,14 @@ impl Page {
                     &NSString::from_str(MESSAGE_SCRIPT),
                     WKUserScriptInjectionTime::AtDocumentStart,
                     true,
+                ),
+            );
+            controller.addUserScript(
+                &WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                    WKUserScript::alloc(main_thread),
+                    &NSString::from_str(MEDIA_KEYS),
+                    WKUserScriptInjectionTime::AtDocumentStart,
+                    false,
                 ),
             );
 
