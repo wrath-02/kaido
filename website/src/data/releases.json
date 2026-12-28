@@ -1,5 +1,28 @@
 [
   {
+    "tag_name": "v0.8.0",
+    "published_at": "2026-12-28T14:55:20Z",
+    "html_url": "https://github.com/wrath-02/kaido/releases/tag/v0.8.0",
+    "body": "Move a chat to another workspace, group and filter Jira issues, and let Spotify hand over to its own app. Kaido 0.8.0 has everything in [Kade 0.6.0](https://github.com/kartikbhalla12/kade/releases/tag/v0.6.0) by Kartik Bhalla.\n\n## New\n\n### Chats\n\n- **Move a chat to another workspace:** when Claude creates a workspace, the chat offers to move there. Claude keeps working, and you see the chat next to the files it changes. To move a chat yourself, right-click it and choose **Move to Workspace**\n- If a command still runs in the background, Kaido asks first, because moving the chat stops it\n\n### Jira\n\n- Issues are grouped by their Jira status, such as Ready for QA. Change the order of the statuses, or hide some\n- Filter issues by type, priority and epic, and by assignee in sprints\n- The tab for your saved Jira filters is now called **Saved**\n\n### Spotify\n\n- Only one player at a time. While the Spotify app is open, Kaido controls it. If you open the app while Kaido plays, the app takes over the song\n- Play/pause, next and previous on your keyboard control the music that Kaido plays\n- The status bar shows the Spotify logo instead of a music note\n\n### Files and look\n\n- The dimensions and size of an image are above the picture. Point at them for the format and colors\n- A new About window shows Kaido's own version, and so does `kaido --version`\n- The latest changes from Zed\n\n## Fixed\n\n- Two songs could play at once, in Kaido and in the Spotify app\n- The Spotify player could show an old song, or stay on pause\n- Wide gaps between items in the status bar\n- `gh` in zsh terminals stays on the GitHub account of the project, even if something changes the PATH later, such as direnv\n- The side chat and the search in chats use the Claude folder that a project sets\n\n### On Windows\n\nThe changes in this version have only been tried on a Mac so far.\n\n## Before you start\n\n- A Mac with Apple Silicon (M1 or newer) and macOS 12 or later, or a PC with 64-bit Windows 10 or 11. Playing Spotify in Kaido itself needs macOS 14 on a Mac\n- A Claude account\n- [Claude Code](https://code.claude.com/docs), for completions, side chats and the usage display\n\nIf you update from 0.6.0 on the Mac and use Spotify, log out of Spotify in Kaido and log in again once.\n\n## Install\n\n### macOS\n\n1. Download **Kaido-aarch64.dmg** below and open it.\n2. If Kaido is open, quit it. If you use Kade, quit it too. Both apps share their settings and data on the Mac.\n3. Drag Kaido to Applications and open it. macOS blocks it, because it isn't signed with a paid Apple developer account.\n4. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.\n\nIf macOS says that Kaido is damaged, run this in Terminal and open it again:\n\n```\nxattr -dr com.apple.quarantine /Applications/Kaido.app\n```\n\n### Windows\n\n1. Download **Kaido-x86_64.exe** below and run it.\n2. If Windows shows \"Windows protected your PC\", click **More info**, then **Run anyway**. The installer isn't signed with a paid certificate.\n\nKaido doesn't update itself. New versions will appear on this page.\n\n## License\n\nKaido is free software under the GPL, version 3 or later. The source code of this version is the [v0.8.0 tag](https://github.com/wrath-02/kaido/tree/v0.8.0). Kaido is not affiliated with or endorsed by Zed Industries, Anthropic, GitHub, Atlassian or Spotify.\n",
+    "assets": [
+      {
+        "name": "Kaido-aarch64.dmg",
+        "size": 87949790,
+        "browser_download_url": "https://github.com/wrath-02/kaido/releases/download/v0.8.0/Kaido-aarch64.dmg"
+      },
+      {
+        "name": "Kaido-x86_64.exe",
+        "size": 62141554,
+        "browser_download_url": "https://github.com/wrath-02/kaido/releases/download/v0.8.0/Kaido-x86_64.exe"
+      },
+      {
+        "name": "SHA256.txt",
+        "size": 167,
+        "browser_download_url": "https://github.com/wrath-02/kaido/releases/download/v0.8.0/SHA256.txt"
+      }
+    ]
+  },
+  {
     "tag_name": "v0.7.0",
     "published_at": "2026-12-28T00:11:12Z",
     "html_url": "https://github.com/wrath-02/kaido/releases/tag/v0.7.0",
