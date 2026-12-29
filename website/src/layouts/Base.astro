@@ -1,6 +1,7 @@
 ---
 import "../styles/site.css";
-import font from "../assets/archivo.woff2?url";
+import regular from "../assets/plex-regular.woff2?url";
+import semibold from "../assets/plex-semibold.woff2?url";
 import Logo from "../components/Logo.astro";
 import { KADE, REPOSITORY } from "../lib/releases";
 interface Props { title: string; description: string; home?: boolean; noindex?: boolean; data?: object[] }
@@ -19,12 +20,13 @@ const current = (href: string) => (path === href ? "page" : undefined);
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {!noindex && <meta name="robots" content="max-image-preview:large, max-snippet:-1" />}
-    <meta name="theme-color" content="#cf2618" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#09090f" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={semibold} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kaido" />
     <meta property="og:locale" content="en_US" />
@@ -52,6 +54,7 @@ const current = (href: string) => (path === href ? "page" : undefined);
         <a href="/changelog" aria-current={current("/changelog")}>Changelog</a>
         <a href={REPOSITORY}>GitHub</a>
       </nav>
+      <a class="b small" href="/#get">Download</a>
       </div>
     </header>
     <main id="main" class={home ? "landing" : "w page"}><slot /></main>

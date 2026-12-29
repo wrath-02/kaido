@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import Shot from "../components/Shot.astro";
-import Dragon from "../components/Dragon.astro";
 import { mac, windows, version, REPOSITORY } from "../lib/releases";
 import { faq } from "../data/faq";
 import { software, website, faqPage } from "../lib/structured";
@@ -10,18 +9,18 @@ const questions = faqPage(faq);
 <Base home title="Kaido: a code editor for Claude Code on Mac and Windows"
   description="Kaido is a free, open source code editor built around Claude Code, with side chats, a VS Code style Git panel, pull requests, Jira and VS Code themes. A fork of Zed."
   data={[software, website, questions]}>
-  <div class="hero red">
-    <Dragon />
-    <div class="w">
-      <h1>Your code, with Claude right beside it</h1>
+  <div class="w hero">
+    <h1>Your code, with Claude right beside it</h1>
+    <div>
       <p class="lead">Kaido is a free, open source code editor built around Claude Code and Git. It uses the Claude login you already have, so there is no API key and no extra account.</p>
       <div class="buttons">
         <a class="b" href="#get">{mac ? "Download for Mac" : "Get Kaido"}</a>
-        <a class="alt" href="#windows">{windows ? "Get it for Windows" : "Windows: coming soon"}</a>
+        <a class="b second" href="#windows">{windows ? "Get it for Windows" : "Windows: coming soon"}</a>
       </div>
+      {version && <p class="fine">Version {version}. Free under the GPL.</p>}
     </div>
   </div>
-  <div class="w first">
+  <div class="w">
     <Shot name="hero" phone alt="Kaido with a file open on the left, a Claude chat with its edits in the middle and the chat list on the right" eager />
     <ul class="key">
       <li><b>Short chats</b>Work that Claude finished folds into one line.</li>
@@ -47,7 +46,7 @@ const questions = faqPage(faq);
     </div>
   </section>
 
-  <section class="black" id="git">
+  <section class="band" id="git">
     <div class="w split">
       <Shot name="panel" alt="The Git panel with staged and unstaged changes, the commit graph and the history of a file" />
       <div>
@@ -82,7 +81,7 @@ const questions = faqPage(faq);
     </div>
   </section>
 
-  <section class="grey" id="search">
+  <section class="band" id="search">
     <div class="w">
       <div class="head"><h2>Find it, change it, keep typing</h2><p class="lead">Search results sit in a panel. Choose which files to include or leave out, <code>node_modules</code> too, and see each replacement before you make it.</p></div>
       <div class="panels">
@@ -125,8 +124,7 @@ const questions = faqPage(faq);
     </dl>
   </section>
 
-  <section class="red" id="get">
-    <Dragon />
+  <section id="get">
     <div class="w">
     <h2>Get Kaido</h2>
     <div class="get">
