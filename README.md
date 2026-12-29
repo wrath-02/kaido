@@ -99,7 +99,7 @@ Photos from iPhones and AVIF photos need extensions from the Microsoft Store, an
 
 Kaido looks for a new version once a day and opens a window when there is one. On the Mac, **Update Now** installs it. On Windows, download the new installer and run it. To look right away, choose **Check for Updates…** in the Kaido menu. To turn this off, set `"auto_update": false` in the settings.
 
-Versions up to 0.8.0 don't do this yet, so install the next version by hand.
+Versions up to 0.8.0 don't do this yet, so install 0.9.0 by hand once.
 
 ### First start
 

@@ -28,7 +28,7 @@ export const faq = [
   },
   {
     question: "Does it update itself?",
-    answer: `No. New versions appear in the <a href="/changelog">changelog</a>, and you install them over the old one.`,
+    answer: `From version 0.9.0, Kaido checks for a new version once a day and opens a window with what’s new. On a Mac, one click installs it. On Windows, the window takes you to the download. You can turn the check off in the settings.`,
   },
   {
     question: "Can I read the code?",
