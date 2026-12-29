@@ -12,7 +12,7 @@ use serde::Deserialize;
 mod system;
 
 #[cfg(target_os = "macos")]
-#[path = "web_player_macos.rs"]
+#[path = "web_player_mac.rs"]
 mod system;
 
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]

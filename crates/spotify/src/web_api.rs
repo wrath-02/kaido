@@ -73,10 +73,6 @@ pub(crate) struct ServerError {
 }
 
 #[derive(Debug, thiserror::Error)]
-#[error("To play music in Kaido itself, log out of Spotify here and log in again")]
-pub(crate) struct LoginIsTooOld;
-
-#[derive(Debug, thiserror::Error)]
 #[error("Spotify can't reach this device anymore. Open Spotify on it and try again.")]
 pub(crate) struct DeviceGone;
 
@@ -138,13 +134,10 @@ struct TokenAnswer {
     access_token: String,
     expires_in: u64,
     refresh_token: Option<String>,
-    /// What the login allows, separated by spaces.
-    scope: Option<String>,
 }
 
 struct AccessToken {
     token: String,
-    can_play_here: bool,
     expires_at: Instant,
 }
 
@@ -238,26 +231,9 @@ impl WebApi {
         let lifetime = Duration::from_secs(answer.expires_in).saturating_sub(EXPIRY_MARGIN);
         session.access = Some(AccessToken {
             token: answer.access_token.clone(),
-            can_play_here: answer
-                .scope
-                .is_none_or(|scope| scope.split(' ').any(|scope| scope == "streaming")),
             expires_at: Instant::now() + lifetime,
         });
         Ok(answer.access_token)
-    }
-
-    /// A token for Spotify's own player.
-    pub async fn player_token(&self) -> Result<String> {
-        let token = self.access_token(None).await?;
-        let session = self.session.lock().await;
-        if session
-            .access
-            .as_ref()
-            .is_some_and(|access| !access.can_play_here)
-        {
-            return Err(LoginIsTooOld.into());
-        }
-        Ok(token)
     }
 
     async fn request(
@@ -1025,27 +1001,6 @@ mod tests {
         assert!(requests[2].contains("refresh_token=old-refresh"));
         assert!(requests[3].contains("Bearer a2"));
         assert!(requests[4].contains("Bearer a2"), "the token is reused");
-    }
-
-    #[test]
-    fn test_old_logins_can_not_play_here() {
-        for (answer, can_play_here) in [
-            (
-                r#"{"access_token":"a","expires_in":3600,"scope":"user-library-read streaming"}"#,
-                true,
-            ),
-            (
-                r#"{"access_token":"a","expires_in":3600,"scope":"user-library-read"}"#,
-                false,
-            ),
-            (r#"{"access_token":"a","expires_in":3600}"#, true),
-        ] {
-            let (client, _) = fake_client(vec![(200, answer)]);
-            match block_on(api(client).0.player_token()) {
-                Ok(_) => assert!(can_play_here),
-                Err(error) => assert!(!can_play_here && error.is::<LoginIsTooOld>()),
-            }
-        }
     }
 
     #[test]

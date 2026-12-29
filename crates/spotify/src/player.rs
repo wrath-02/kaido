@@ -1,7 +1,7 @@
 use crate::{
     PLAYS_WITHOUT_APP, PlaybackChange,
     account::{Account, Login},
-    web_api::{LoginIsTooOld, NoActiveDevice, Play, TooManyRequests, WebApi},
+    web_api::{NoActiveDevice, Play, TooManyRequests, WebApi},
     web_player::{WebPlayer, WebPlayerEvent},
 };
 #[cfg(not(target_os = "windows"))]
@@ -177,9 +177,7 @@ impl Player {
         cx: &mut App,
     ) {
         let account = Account::global(cx);
-        // The Mac can ask for permission to read the keychain, so it waits until the player is
-        // opened.
-        if cfg!(target_os = "windows") {
+        if PLAYS_WITHOUT_APP {
             account.update(cx, |account, cx| account.read_saved_login(cx));
         }
         let player = cx.new(|cx: &mut Context<Self>| {
@@ -468,7 +466,7 @@ impl Player {
                 };
                 cx.spawn(async move |this, cx| {
                     let token = cx
-                        .background_spawn(async move { api.player_token().await })
+                        .background_spawn(async move { api.access_token(None).await })
                         .await;
                     this.update(cx, |this, cx| match token {
                         Ok(token) => {
@@ -480,9 +478,6 @@ impl Player {
                             this.account
                                 .update(cx, |account, cx| account.handle_error(&error, cx));
                             this.web_player_failed(&format!("{error:#}"), cx);
-                            if error.is::<LoginIsTooOld>() {
-                                this.error = Some(error.to_string().into());
-                            }
                         }
                     })
                     .ok();
@@ -490,18 +485,11 @@ impl Player {
                 .detach();
             }
             WebPlayerEvent::Ready(device) => {
-                log::info!("The Spotify player is ready");
                 self.own_device = Some(device);
                 cx.notify();
             }
-            WebPlayerEvent::NotReady => {
-                log::warn!("The Spotify player has lost its connection");
-                self.own_device = None;
-            }
+            WebPlayerEvent::NotReady => self.own_device = None,
             WebPlayerEvent::State(Some(track)) => {
-                if !self.plays_here {
-                    log::info!("The music plays in Kaido");
-                }
                 self.plays_here = true;
                 self.refresh_task = None;
                 self.set_state(
@@ -523,7 +511,8 @@ impl Player {
                 .update(cx, |account, cx| account.set_needs_premium(cx)),
             WebPlayerEvent::AuthenticationError(error) if is_missing_permission(&error) => {
                 self.web_player_failed(&error, cx);
-                self.error = Some(LoginIsTooOld.to_string().into());
+                self.error =
+                    Some("To play music in Kaido, log out of Spotify here and log in again".into());
             }
             WebPlayerEvent::InitializationError(error)
             | WebPlayerEvent::AuthenticationError(error) => self.web_player_failed(&error, cx),
@@ -574,9 +563,6 @@ impl Player {
                 played => return played,
             }
             let device = wait_for_own_device(&this, cx).await;
-            if device.is_none() {
-                log::warn!("The Spotify player did not get ready in time");
-            }
             cx.background_spawn(async move {
                 match device {
                     Some(device) => api.play_on(&play, Some(&device)).await,

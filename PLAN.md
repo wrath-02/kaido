@@ -459,7 +459,11 @@ Build:
   The lists have a scrollbar. A click on a playlist opens its songs (mockup 35), and a click on a song
   plays the playlist from there. Spotify gives apps only the songs of the user's own playlists. Tested with
   made-up answers only, not with a real account.
-- **Spotify without the app:** built (`web_player_macos.rs`), waiting for the user to try it in a build. The
+- **Spotify is Kade's code.** `crates/spotify` is Kade's, and only the name is different, because Kaido's own
+  version of the hidden player had bugs. Fix problems in Kade first where possible, and take the whole
+  crate again when it changes there. The saved login is now read when Kaido starts, so macOS can ask for
+  permission to read the keychain then.
+- **Spotify without the app:** built (`web_player_mac.rs`), waiting for the user to try it in a build. The
   test program in `~/Desktop/Kade-spotify-test` played a song in a hidden page. Everybody has to log out
   and in once more, because playing needs another permission. The player says so.
 - **Side chat,** for both systems: built, waiting for the user to try it. Not tried on Windows. The view is
