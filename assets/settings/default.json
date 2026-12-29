@@ -1751,9 +1751,9 @@
   //
   // Default: false
   "disable_ai": false,
-  // Automatically update Kaido. This setting may be ignored on Linux if
-  // installed through a package manager.
-  "auto_update": false,
+  // Whether to look for new versions of Kaido once a day, and offer to install
+  // them.
+  "auto_update": true,
   // How to render LSP `textDocument/documentColor` colors in the editor.
   //
   // Possible values:

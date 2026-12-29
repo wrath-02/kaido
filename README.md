@@ -93,7 +93,13 @@ You only do this once for each version. If macOS says that Kaido is damaged, run
 1. Download the installer, `Kaido-x86_64.exe`, from the [latest release](https://github.com/wrath-02/kaido/releases/latest) and run it.
 2. Windows can show "Windows protected your PC", because the installer isn't signed with a paid certificate. Click **More info**, then **Run anyway**.
 
-To update, run the installer of the new version. Photos from iPhones and AVIF photos need extensions from the Microsoft Store, and Kaido tells you which.
+Photos from iPhones and AVIF photos need extensions from the Microsoft Store, and Kaido tells you which.
+
+### Updates
+
+Kaido looks for a new version once a day and opens a window when there is one. On the Mac, **Update Now** installs it. On Windows, download the new installer and run it. To look right away, choose **Check for Updates…** in the Kaido menu. To turn this off, set `"auto_update": false` in the settings.
+
+Versions up to 0.8.0 don't do this yet, so install the next version by hand.
 
 ### First start
 

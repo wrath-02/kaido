@@ -9,7 +9,7 @@ use ui::{Navigable, NavigableEntry, prelude::*};
 use util::ResultExt as _;
 
 /// Ends with a `+` between releases, when the code is newer than that version.
-const KAIDO_VERSION: &str = include_str!("../../KAIDO_VERSION");
+pub(super) const KAIDO_VERSION: &str = include_str!("../../KAIDO_VERSION");
 const ZED_VERSION: &str = env!("CARGO_PKG_VERSION");
 const CHANGELOG_URL: &str = "https://kaido-editor.vercel.app/changelog";
 const COPIED_DURATION: Duration = Duration::from_secs(2);
@@ -97,6 +97,20 @@ impl Details {
     }
 }
 
+pub(super) fn app_icon(cx: &App) -> Arc<Image> {
+    let icon = match ReleaseChannel::global(cx) {
+        ReleaseChannel::Dev => include_bytes!("../../resources/app-icon-dev@2x.png").as_slice(),
+        ReleaseChannel::Nightly => {
+            include_bytes!("../../resources/app-icon-nightly@2x.png").as_slice()
+        }
+        ReleaseChannel::Preview => {
+            include_bytes!("../../resources/app-icon-preview@2x.png").as_slice()
+        }
+        ReleaseChannel::Stable => include_bytes!("../../resources/app-icon@2x.png").as_slice(),
+    };
+    Arc::new(Image::from_bytes(ImageFormat::PNG, icon.to_vec()))
+}
+
 struct AboutWindow {
     ok_entry: NavigableEntry,
     changelog_entry: NavigableEntry,
@@ -109,21 +123,11 @@ struct AboutWindow {
 
 impl AboutWindow {
     fn new(details: Details, cx: &mut Context<Self>) -> Self {
-        let icon = match ReleaseChannel::global(cx) {
-            ReleaseChannel::Dev => include_bytes!("../../resources/app-icon-dev@2x.png").as_slice(),
-            ReleaseChannel::Nightly => {
-                include_bytes!("../../resources/app-icon-nightly@2x.png").as_slice()
-            }
-            ReleaseChannel::Preview => {
-                include_bytes!("../../resources/app-icon-preview@2x.png").as_slice()
-            }
-            ReleaseChannel::Stable => include_bytes!("../../resources/app-icon@2x.png").as_slice(),
-        };
         Self {
             ok_entry: NavigableEntry::focusable(cx),
             changelog_entry: NavigableEntry::focusable(cx),
             copy_entry: NavigableEntry::focusable(cx),
-            app_icon: Arc::new(Image::from_bytes(ImageFormat::PNG, icon.to_vec())),
+            app_icon: app_icon(cx),
             details,
             copied_task: None,
         }

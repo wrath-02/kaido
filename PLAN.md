@@ -317,8 +317,8 @@ Still to do:
   - Tried and not worth it: joining the adapter's 326 files into one with `esbuild` (0.3 s at most), and
     Node's compile cache.
 
-`auto_update_helper` and `explorer_command` still look for `Zed.exe`. That is fine: Kaido never updates
-itself, and its installer leaves out the Explorer menu. Change them before adding either.
+`auto_update_helper` and `explorer_command` still look for `Zed.exe`. That is fine: Kaido doesn't install
+its own updates on Windows, and its installer leaves out the Explorer menu. Change them before adding either.
 
 Close Kaido before building it if it has this repository open. Its language server keeps files in
 `target` open, and the build then stops with `LNK1104`.
@@ -328,6 +328,19 @@ Close Kaido before building it if it has this repository open. Its language serv
 `crates/zed/KAIDO_VERSION` holds it, for the About window, `kaido --version`, the Mac app and the Windows
 installer. The version in `crates/zed/Cargo.toml` is the one of Zed that Kaido is based on. It stays,
 because extensions check it.
+
+### Updates
+
+Kaido asks GitHub for its latest release 10 seconds after it starts and then once a day, and opens a window
+if it is newer (`update_window.rs` in `crates/zed`, `kaido_release.rs` in `crates/auto_update`). On the Mac it
+installs the update itself. On Windows the button opens the download page.
+
+- A release needs a tag like `v0.9.0`, and `Kaido-aarch64.dmg` and `Kaido-x86_64.exe` under exactly these
+  names. Without the file for a system, nobody there hears about the release.
+- `KAIDO_VERSION` in the build has to be the version of the tag. Otherwise the update is refused.
+- Drafts and pre-releases are not offered.
+- Versions up to 0.8.0 don't have this, so their users have to install the next one by hand.
+- The app is not signed with a paid certificate, so macOS can ask for permissions again after an update.
 
 - For a release, set the file to the new version, such as `0.8.0`, and build from that commit.
 - After the release, add a `+`, such as `0.8.0+`. The window then says "Development". It can't tell this

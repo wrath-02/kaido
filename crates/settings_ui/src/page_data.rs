@@ -139,6 +139,20 @@ fn general_page(cx: &App) -> SettingsPage {
         vec![
             SettingsPageItem::SectionHeader("General Settings"),
             SettingsPageItem::SettingItem(SettingItem {
+                title: "Check for Updates",
+                description: "Look for new versions of Kaido once a day, and offer to install them.",
+                field: Box::new(SettingField {
+                    organization_override: None,
+                    json_path: Some("auto_update"),
+                    pick: |settings_content| settings_content.auto_update.as_ref(),
+                    write: |settings_content, value, _| {
+                        settings_content.auto_update = value;
+                    },
+                }),
+                metadata: None,
+                files: USER,
+            }),
+            SettingsPageItem::SettingItem(SettingItem {
                 title: "Accessible Mode",
                 description: "Optimize Kaido's interface for assistive technology such as screen readers. When enabled, otherwise-collapsed controls stay expanded and keyboard-reachable.",
                 field: Box::new(SettingField {

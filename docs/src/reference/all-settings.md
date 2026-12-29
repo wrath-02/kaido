@@ -534,7 +534,7 @@ Note that a save will be triggered when an unsaved tab is closed, even if this i
 
 ## Auto Update
 
-- Description: Whether or not to automatically check for updates.
+- Description: Whether to look for new versions of Kaido once a day, and offer to install them.
 - Setting: `auto_update`
 - Default: `true`
 

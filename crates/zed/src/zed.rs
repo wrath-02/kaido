@@ -9,6 +9,7 @@ pub(crate) mod move_to_applications;
 mod open_listener;
 mod open_url_modal;
 mod quick_action_bar;
+pub(crate) mod update_window;
 #[cfg(all(target_os = "macos", feature = "visual-tests"))]
 pub mod visual_tests;
 #[cfg(target_os = "windows")]
@@ -300,6 +301,9 @@ pub fn init(cx: &mut App) {
     })
     .on_action(|_: &About, cx| {
         about_window::open(cx);
+    })
+    .on_action(|_: &zed_actions::auto_update::Check, cx| {
+        update_window::check_now(cx);
     });
 }
 

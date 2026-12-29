@@ -1,3 +1,5 @@
+pub mod kaido_release;
+
 use anyhow::{Context as _, Result};
 use client::{Client, CloudUrlExt as _};
 use db::kvp::KeyValueStore;
