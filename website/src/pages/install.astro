@@ -22,10 +22,21 @@ const latest = `${REPOSITORY}/releases/latest`;
 
   <h2 id="windows">Windows</h2>
   {windows ? (
+    <>
     <ol>
       <li><a href={windows.url}>Download Kaido {version} for Windows</a> ({windows.size}) and run the installer.</li>
       <li>If Windows shows “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>. The installer isn’t signed with a paid certificate.</li>
+      <li>Choose a folder. It can be on another drive, such as <code>D:\Kaido</code>. Settings and chats stay in your user folder on the Windows drive.</li>
     </ol>
+    <h3 id="smart-app-control">If Smart App Control blocks it</h3>
+    <p>Windows 11 may say “Smart App Control blocked an app that may be unsafe”, without a way to continue. It blocks unknown apps that aren’t signed, and Windows can’t make an exception for a single app. To install Kaido, you have to turn it off:</p>
+    <ol>
+      <li>Install the newest Windows updates. With them, Smart App Control can be turned on again later. On older versions, that can mean resetting the PC.</li>
+      <li>Open <b>Windows Security → App &amp; browser control → Smart App Control settings</b> and choose <b>Off</b>.</li>
+      <li>Run the installer again.</li>
+    </ol>
+    <p>This turns the protection off for every app, not only for Kaido, and turning it on again can block Kaido. Microsoft <a href="https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003">explains what it does</a>. On a PC from work or school, ask the IT team first.</p>
+    </>
   ) : <p>The first Windows version comes with the next release.</p>}
   <p>iPhone photos (HEIC) and AVIF photos may need extensions from the Microsoft Store. Kaido tells you which.</p>
 

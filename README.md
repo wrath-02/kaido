@@ -92,6 +92,9 @@ You only do this once for each version. If macOS says that Kaido is damaged, run
 
 1. Download the installer, `Kaido-x86_64.exe`, from the [latest release](https://github.com/wrath-02/kaido/releases/latest) and run it.
 2. Windows can show "Windows protected your PC", because the installer isn't signed with a paid certificate. Click **More info**, then **Run anyway**.
+3. Choose a folder. It can be on another drive, such as `D:\Kaido`. Your settings and chats stay in your user folder on the Windows drive.
+
+If Windows 11 says "Smart App Control blocked an app that may be unsafe", it gives you no way to continue, because it can't make an exception for a single app. [How to install Kaido anyway](https://kaido-editor.vercel.app/install#smart-app-control), and what to know before you turn it off.
 
 Photos from iPhones and AVIF photos need extensions from the Microsoft Store, and Kaido tells you which.
 
