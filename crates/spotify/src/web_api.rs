@@ -14,7 +14,7 @@ use serde_json::{Value, json};
 use sha2::{Digest as _, Sha256};
 use std::{
     sync::Arc,
-    time::{Duration, Instant},
+    time::{Duration, SystemTime},
 };
 use url::form_urlencoded;
 
@@ -138,7 +138,9 @@ struct TokenAnswer {
 
 struct AccessToken {
     token: String,
-    expires_at: Instant,
+    /// Not an `Instant`, because on the Mac that stands still while the computer sleeps, and the
+    /// player would get a token that has expired.
+    expires_at: SystemTime,
 }
 
 struct Session {
@@ -202,7 +204,7 @@ impl WebApi {
         // Held while asking, so that requests at the same time share one new token.
         let mut session = self.session.lock().await;
         if let Some(access) = &session.access
-            && access.expires_at > Instant::now()
+            && access.expires_at > SystemTime::now()
             && Some(access.token.as_str()) != rejected
         {
             return Ok(access.token.clone());
@@ -231,7 +233,7 @@ impl WebApi {
         let lifetime = Duration::from_secs(answer.expires_in).saturating_sub(EXPIRY_MARGIN);
         session.access = Some(AccessToken {
             token: answer.access_token.clone(),
-            expires_at: Instant::now() + lifetime,
+            expires_at: SystemTime::now() + lifetime,
         });
         Ok(answer.access_token)
     }
@@ -1048,6 +1050,27 @@ mod tests {
                 (Method::DELETE, Some("0".to_string())),
             ]
         );
+    }
+
+    #[test]
+    fn test_renews_a_token_that_expired_while_the_computer_slept() {
+        let (client, _) = fake_client(vec![
+            (200, r#"{"access_token":"a1","expires_in":3600}"#),
+            (200, r#"{"access_token":"a2","expires_in":3600}"#),
+        ]);
+        let (api, _replaced) = api(client);
+        assert_eq!(block_on(api.access_token(None)).expect("token"), "a1");
+        assert_eq!(block_on(api.access_token(None)).expect("token"), "a1");
+        let mut session = block_on(api.session.lock());
+        let access = session.access.as_mut().expect("a token is saved");
+        let lifetime = access
+            .expires_at
+            .duration_since(SystemTime::now())
+            .expect("the token is still valid");
+        assert!(lifetime > Duration::from_secs(3500));
+        access.expires_at = SystemTime::now() - Duration::from_secs(1);
+        drop(session);
+        assert_eq!(block_on(api.access_token(None)).expect("token"), "a2");
     }
 
     #[test]
