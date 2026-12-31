@@ -10897,10 +10897,6 @@ impl Panel for GitPanel {
         self.changes_count > 0
     }
 
-    fn has_icon_dot(&self, _: &App) -> bool {
-        self.changes_count > 0
-    }
-
     fn toggle_action(&self) -> Box<dyn Action> {
         Box::new(ToggleFocus)
     }
